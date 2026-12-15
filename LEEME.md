@@ -255,7 +255,7 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Correos que no traen datos del interesado quedan en Gmail con la etiqueta "CRM Inmuebles24 revisar".
 - Regla de iCloud ("Incluye en el asunto" REF:# → reenviar a Gmail) y programa de Gmail: INSTALADOS por Diego.
 
-## TikTok Ads (app APROBADA e INSTALADO 15 dic 2026, v75; falta la clave, conectar y probar)
+## TikTok Ads (app APROBADA e CONECTADO 15 dic 2026, v75; falta probar con un formulario)
 - TikTok Ads Manager "DIEGO HERNANDEZ ROMO_adv" (advertiser ID 7719434704327901204) y Business Center
   "DIEGO HERNANDEZ ROMO_bc" (ID 7719434604356304917). Aún sin campañas ni forma de pago.
 - App "CRM Hernandez Inmobiliaria" (App ID 7719475977985720327), Approved. Redirect URL:
@@ -266,7 +266,8 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
   (El aviso de TikTok sobre renovar permisos antes del 31 ene 2027 es de las APIs Organic y TTO, no de esta.)
 - Único secreto que pega Diego: TIKTOK_APP_SECRET.
 - HECHO: función "tiktok", supabase/fase13-tiktok.sql (reloj del lunes 7:10) y archivos v75.
-- FALTA: 1) Diego guarda el secreto, 2) Ajustes → TikTok Ads → Conectar, 3) lead de prueba con el ID de un formulario.
+- HECHO: Diego guardó el secreto y conectó la cuenta; TikTok confirma la suscripción de leads y el gasto responde (0 campañas).
+- FALTA: lead de prueba (Ajustes → TikTok Ads → Mandar lead de prueba) con el ID de un formulario. Aún no hay formularios.
 - Leads → Diego Hernández Romo (se cambia en Ajustes) + aviso a la master; origen "TikTok Ads".
 - La cuenta de TikTok debe estar en pesos (MXN); si no, el gasto no se mezcla y sale un aviso.
 - PENDIENTE: avisarle a TikTok las visitas agendadas. Ya se anotan en la tabla conversiones; para mandarlas se necesita un
