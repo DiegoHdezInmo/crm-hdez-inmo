@@ -35,4 +35,8 @@ La página **Diego Hernández Asesor no se usa**: es solo para contenido orgáni
 3. ~~Los dos secretos.~~ Hechos el 15 dic 2026.
 4. ~~Acción `estado` de la función: dice qué permisos faltan y a qué páginas llega.~~ Revisada el 15 dic 2026: no falta ninguno.
 5. ~~Subir la v74.~~ Hecho el 15 dic 2026.
-6. Hacer una primera publicación real. Abrirla sin sesión iniciada para confirmar que la ve todo el público.
+6. ~~Primera publicación real.~~ Casa Carrara, 15 dic 2026: pública en Facebook y publicada en Instagram.
+7. Probar con Rubén (Venta de inmuebles/casas Zapopan).
+8. Que Miguel comparta su página y su Instagram con permiso **Contenido**, y probar con su cuenta.
+
+Opcional: quitar la edad mínima de @hernandez_inmobiliaria1 para que se vea sin iniciar sesión. En Instagram: perfil → Menú → Tipo de cuenta y herramientas → Otras → Edad mínima.
