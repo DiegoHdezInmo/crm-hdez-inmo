@@ -311,3 +311,20 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Lección: en plpgsql no uses `new.columna` en una condición compartida por varias tablas; sepáralo en un `if` interno.
 - v73: el botón de Google Maps busca con `C.lugarMaps()`: colonia + municipio; si la colonia solo repite el municipio
   ("Zapopan, Jalisco.", "Zapopan Norte"), usa el nombre de la propiedad. Probado en Google Maps con las 6 de la Bolsa.
+
+## Publicar en Facebook e Instagram (v74 · 15 dic 2026 · INSTALADA, falta la primera publicación real)
+- Botón en la ficha de la propiedad (`js/redes.js`, `C.publicarRedes`, `C.puedeRedes`): elegir fotos (máx. 10), texto con IA editable y publicar. Publicación normal, no anuncio.
+- Función `supabase/functions/redes/index.ts` (acciones preparar, redactar, publicar, estado) y tabla `publicaciones_redes` (`supabase/fase12-redes.sql`).
+- La página sale de `propiedades.creado_por` (quién la subió), no de quién la opcionó. Reglas y pasos en `PASOS-REDES.md`.
+- A Claude solo se le mandan datos públicos: nunca dirección, propietario ni comisión.
+- Las fotos se ajustan en el navegador a la proporción de la portada (entre 4:5 y 1.91:1) y se suben a `fotos/redes/`; la función las borra al terminar.
+- `data.redes` de la propiedad guarda la fecha y los enlaces (etiqueta "En redes").
+- Probada la ventana en local con respuestas simuladas.
+- 15 dic 2026: `fase12-redes.sql` APLICADO (protegida = true; ni asesores ni público la leen) y función `redes` publicada (arranca y rechaza sin sesión).
+- "Verify JWT" apagado en `redes` el 15 dic 2026 (con el sí de Diego). La función revisa sola la sesión, los dos pasos y los permisos.
+- `ANTHROPIC_API_KEY` guardada el 15 dic 2026. `preparar` y `redactar` probados con la sesión master y 4 propiedades reales (unos 6 s por texto; sin dirección ni propietario en el resultado).
+- Estilo "Llamativo" (el de feed, preferido por Diego): natural, abre con "Casa en VENTA en fracc. Carrara, Capital Norte, Zapopan". Función actualizada el 15 dic 2026 y probada con 6 propiedades.
+- Desarrollos: no se publica el nombre ni la ubicación exacta, solo la zona ("Casas en VENTA en Zapopan Norte"). Casilla y zona editables en la ventana; encendida de entrada si `p.desarrollo`. La función quita nombre, colonia, dirección y renglones de ubicación antes de llamar a Claude, y no deja publicar si el texto trae el nombre. El título solo se usa si también está en la colonia. Subido a la función `redes` el 15 dic 2026 y probado: Abie, Cygnus 3, Vitia y Cibeles ocultas no muestran el nombre, y publicar rechaza "Abie", "ABIÉ" y "#AbieResidencial".
+- Campos nuevos en la ficha (solo Hernández): `delDesarrollo` y `zonaRedes`. Abie Residencial, Andrómeda, Adhara, Cobalto y Cygnus 3 son el mismo desarrollo: `fase12b-desarrollo-abie.sql`. La función oculta en cada una los nombres de todas. SQL aplicado y función subida el 15 dic 2026; probado en las cinco (ningún texto trae los nombres y publicar rechaza los nombres cruzados). Los campos de la ficha salen con la v74.
+- 15 dic 2026: `META_PAGES_TOKEN` guardado (acción `estado`: no falta ningún permiso, ve las tres páginas y sus Instagram) y v74 subida a Hostinger.
+- FALTA: la primera publicación real (verla sin sesión iniciada), probar con las cuentas de Miguel y Rubén, y que Miguel comparta su página y su Instagram con permiso Contenido.

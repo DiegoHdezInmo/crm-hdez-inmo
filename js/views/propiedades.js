@@ -365,6 +365,7 @@
       key: 'prop:' + id,
       head: `<div style="min-width:0"><h2 class="truncate">${C.esc(p.titulo)}</h2><div class="muted small row" style="gap:4px">${C.icon('pin', 13)}${C.esc([p.direccion || p.colonia, p.ciudad].filter(Boolean).join(', '))}</div></div>`,
       headExtra: `<div class="actions-row">
+        ${C.puedeRedes && C.puedeRedes(p) ? `<button class="btn btn-sm${p.redes ? '' : ' btn-primary'}" data-redes>${C.icon('share', 15)}Publicar en Facebook e Instagram</button>` : ''}
         <button class="btn btn-sm" data-ficha>${C.icon('copy', 15)}Copiar ficha</button>
         <button class="btn btn-sm" data-ficha-pdf>${C.icon('download', 15)}Ficha técnica PDF</button>
         <button class="btn btn-sm" data-compartir-prop>${C.icon('share', 15)}Compartir propiedad</button>
@@ -379,7 +380,7 @@
           ${fotos.length > 1 ? `<div class="thumbs">${fotos.map((f, i) => `<img src="${C.esc(C.fotoURL(f))}" data-i="${i}" class="${i === 0 ? 'on' : ''}" alt="Foto ${i + 1}">`).join('')}</div>` : ''}</div>
         <section class="card" style="margin-top:14px"><div class="card-body">
           <div class="row wrap"><div class="money-big">${C.precioTxt(p)}${p.operacion === 'Renta' ? '<span class="muted small"> /mes</span>' : ''}</div><span class="spacer"></span>
-          ${C.badge(p.estatus, C.colorEstatus(p.estatus), true)} ${C.badge(p.operacion, '#0f172a')} ${p.desarrollo ? C.badge('Desarrollo', '#7c3aed') : ''} ${p.exclusiva ? C.badge('Exclusiva', '#d97706') : ''} ${p.compartida ? C.badge('Compartida', '#d97706') : ''} ${C.enBolsa(p) ? C.badge('En la bolsa', '#0891b2') : ''} ${p.publicarWeb && !C.esCliente() ? C.badge(enWeb(p) ? 'En la página web' : 'Web: falta foto o estatus', enWeb(p) ? '#16a34a' : '#64748b') : ''}</div>
+          ${C.badge(p.estatus, C.colorEstatus(p.estatus), true)} ${C.badge(p.operacion, '#0f172a')} ${p.desarrollo ? C.badge('Desarrollo', '#7c3aed') : ''} ${p.exclusiva ? C.badge('Exclusiva', '#d97706') : ''} ${p.compartida ? C.badge('Compartida', '#d97706') : ''} ${C.enBolsa(p) ? C.badge('En la bolsa', '#0891b2') : ''} ${p.redes ? C.badge('En redes', '#db2777') : ''} ${p.publicarWeb && !C.esCliente() ? C.badge(enWeb(p) ? 'En la página web' : 'Web: falta foto o estatus', enWeb(p) ? '#16a34a' : '#64748b') : ''}</div>
           ${specs(p)}
           ${editable ? `<div class="row" style="margin-top:12px;gap:6px"><span class="muted small">Cambiar estatus:</span>
             <select data-estatus style="width:auto;height:32px">${C.ESTATUS_PROP.map((e) => `<option${e.id === p.estatus ? ' selected' : ''}>${e.id}</option>`).join('')}</select></div>` : ''}
@@ -415,6 +416,7 @@
         });
         C.on(root, 'change', '[data-estatus]', (e, t) => {
           if (!editable) return; C.update('propiedades', id, { estatus: t.value }); C.refresh(); C.toast(`Estatus: ${t.value}`); });
+        C.on(root, 'click', '[data-redes]', () => C.publicarRedes(C.get('propiedades', id) || p));
         C.on(root, 'click', '[data-ficha]', async () => { await C.copiar(C.fichaTexto(p)); C.toast('Ficha copiada. Pégala en WhatsApp.'); });
         C.on(root, 'click', '[data-ficha-pdf]', () => C.fichaTecnica(C.get('propiedades', id) || p));
         C.on(root, 'click', '[data-compartir-prop]', () => C.compartirProp(C.get('propiedades', id) || p));
@@ -506,6 +508,10 @@
         { name: 'direccion', label: 'Dirección', value: p.direccion, full: true },
         { name: 'colonia', label: 'Colonia / fraccionamiento', value: p.colonia },
         { name: 'ciudad', label: 'Municipio', value: p.ciudad ?? 'Zapopan' },
+        // Solo en Hernández (publicar en redes): con esto no sale el nombre del desarrollo ni el de sus otros modelos.
+        ...(C.esCliente() ? [] : [
+          { name: 'delDesarrollo', label: 'Desarrollo al que pertenece', value: p.delDesarrollo, placeholder: 'Ej. Abie Residencial', hint: 'Solo si es de un desarrollo. En Facebook e Instagram no saldrá el nombre ni la ubicación.' },
+          { name: 'zonaRedes', label: 'Zona para Facebook e Instagram', value: p.zonaRedes, placeholder: 'Ej. Zapopan Norte', hint: 'Lo que se dice en lugar del nombre.' }]),
         `<div class="field full mapa-campo"><label>Ubicación en el mapa</label>
           <div class="row wrap" style="gap:8px;align-items:center"><button type="button" class="btn btn-sm" data-mapa-abrir>${C.icon('pin', 14)}<span data-mapa-btn>${p.mapa ? 'Cambiar en el mapa' : 'Marcar en el mapa'}</span></button>
             <span class="small muted" data-mapa-txt>${p.mapa ? 'Ubicación guardada' : 'Sin ubicación'}</span>
@@ -597,6 +603,7 @@
           const des = fm.desarrollo.value === '1';
           m.querySelectorAll('[data-modo] button').forEach((b) => b.classList.toggle('on', b.dataset.v === fm.desarrollo.value));
           m.querySelector('[data-modo-ayuda]').hidden = !des;
+          if (fm.delDesarrollo) fm.delDesarrollo.closest('.field').hidden = des; // ahí el nombre del desarrollo ya es el título
           fm.titulo.placeholder = des ? 'Ej. Fraccionamiento Los Robles' : 'Ej. Casa Carrara';
           C.RANGOS.forEach((k) => {
             const cj = fm[k + 'Hasta'] && fm[k + 'Hasta'].closest('.field');
@@ -676,6 +683,7 @@
         d.fotos = listas();
         try { d.mapa = d.mapa ? JSON.parse(d.mapa) : null; } catch { d.mapa = null; }
         d.desarrollo = d.desarrollo === '1';
+        if (d.desarrollo && d.delDesarrollo) d.delDesarrollo = '';
         C.RANGOS.forEach((k) => {
           const h = k + 'Hasta';
           if (!d.desarrollo || d[h] == null || d[h] === d[k]) d[h] = null;

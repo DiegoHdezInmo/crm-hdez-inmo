@@ -175,6 +175,14 @@
   N.admin = (accion, datos) => funcion('equipo-admin', accion, datos);
   N.meta = (accion, datos) => funcion('meta-leads', accion, datos);
   N.publicidad = (accion, datos) => funcion('publicidad', accion, datos);
+  /* Publicar en Facebook e Instagram (js/redes.js). Las fotos preparadas las borra la función al terminar. */
+  N.redes = (accion, datos) => funcion('redes', accion, datos);
+  N.subirFotoRedes = async (blob) => {
+    const path = `redes/${C.uid('red')}.jpg`;
+    const { error } = await sb.storage.from(FOTOS).upload(path, blob, { contentType: 'image/jpeg' });
+    if (error) throw error;
+    return path;
+  };
 
   /* Gasto en publicidad (Meta y Google Ads): campañas y gasto por semana. Solo se lee; lo escribe la función "publicidad". */
   N.pub = { campanas: [], dias: [], semanas: [], asignadas: {}, cargado: false };
