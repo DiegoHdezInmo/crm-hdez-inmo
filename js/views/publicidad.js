@@ -4,6 +4,16 @@
 (function (C) {
   C.views = C.views || {};
   const ui = { cuenta: '', modo: 'semana', periodo: '' };
+  /* TikTok conectado pero sin campañas: se muestra en $0 (solo la cuenta master de Hernández). */
+  const TIKTOK = 'TikTok Ads';
+  const tk = { conectado: false, preguntado: false };
+  const revisarTiktok = async () => {
+    if (tk.preguntado) return;
+    tk.preguntado = true;
+    try { tk.conectado = !!(await C.nube.tiktok('estado')).conectado; }
+    catch { tk.preguntado = false; return; } // se vuelve a intentar la próxima vez que se abra
+    if (tk.conectado && location.hash.startsWith('#/publicidad')) C.render();
+  };
 
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const lunes = (d) => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
@@ -49,7 +59,10 @@
     const idx = periodos.indexOf(ui.periodo);
     const anterior = periodos[idx + 1];
 
-    const cuentas = [...new Set(campanas.map((c) => c.cuenta_nombre || ''))].sort((a, b) => a.localeCompare(b));
+    // Con la primera campaña de TikTok la cuenta ya sale sola, como las demás.
+    const faltaTiktok = cargado && C.esDueno() && !campanas.some((c) => c.plataforma === 'tiktok');
+    const tiktokEnCero = faltaTiktok && tk.conectado;
+    const cuentas = [...new Set([...campanas.map((c) => c.cuenta_nombre || ''), ...(tiktokEnCero ? [TIKTOK] : [])])].sort((a, b) => a.localeCompare(b));
     if (ui.cuenta && !cuentas.includes(ui.cuenta)) ui.cuenta = '';
     const camps = campanas.filter((c) => !ui.cuenta || c.cuenta_nombre === ui.cuenta);
     const porId = new Map(camps.map((c) => [c.id, c]));
@@ -126,9 +139,11 @@
             <td class="hide-sm">${props.length ? props.map((p) => C.esc(p.titulo)).join(', ') : '<span class="muted">—</span>'}</td>
             <td style="text-align:right"><b>${C.money(redondo(porCamp.get(c.id)))}</b></td>
             <td class="hide-sm" style="text-align:right">${C.money(c.gasto_total)}</td></tr>`; }).join('')}
-        </tbody></table></div>` : C.empty('trend', `Ninguna campaña gastó en ${M.ese}`)}
+        </tbody></table></div>` : C.empty('trend', tiktokEnCero && ui.cuenta === TIKTOK ? 'Conectada, sin campañas todavía' : `Ninguna campaña gastó en ${M.ese}`)}
       </section>
       <p class="small muted">Se actualiza solo cada lunes${ultima ? ' · última vez ' + C.esc(C.hace(ultima)) : ''}. Toca una campaña para ver su gasto ${M.detalle}.</p>`);
+
+    if (faltaTiktok) revisarTiktok();
 
     C.on(root, 'click', '[data-modo]', (e, t) => { if (ui.modo !== t.dataset.modo) { ui.modo = t.dataset.modo; ui.periodo = ''; C.render(); } });
     C.on(root, 'change', '[data-periodo]', (e, t) => { ui.periodo = t.value; C.render(); });

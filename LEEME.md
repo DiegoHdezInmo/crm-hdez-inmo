@@ -269,6 +269,7 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - HECHO: Diego guardó el secreto y conectó la cuenta; TikTok confirma la suscripción de leads y el gasto responde (0 campañas).
 - PROBADO 15 dic 2026: formulario "Casas en venta - General" (ID 7719662723369566485) y lead de prueba "Jane Doe" recibido en el CRM, asignado a Diego asesor.
 - El lead de prueba de TikTok trae respuestas inventadas ("test lead: dummy data"), así que presupuesto y crédito se comprueban con el primer lead real.
+- v76: en Publicidad, TikTok Ads sale en $0 ("Conectada, sin campañas todavía") mientras no haya campañas; solo lo ve la cuenta master. Con la primera campaña sale solo, como las demás.
 - El aviso "Contrato pendiente" de TikTok se quitó al llenar los datos de facturación (15 dic 2026). Para anunciar falta cargar saldo; Diego decidió no hacerlo por ahora.
 - Leads → Diego Hernández Romo (se cambia en Ajustes) + aviso a la master; origen "TikTok Ads".
 - La cuenta de TikTok debe estar en pesos (MXN); si no, el gasto no se mezcla y sale un aviso.
