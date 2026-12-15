@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CRMy Inmobiliario">
+<meta property="og:title" content="Conecta tu Meta y tu Google Ads a CRMy Inmobiliario">
+<meta property="og:description" content="Guía paso a paso para que tus leads lleguen solos a tu CRM.">
+<meta property="og:image" content="https://app.hernandezinmobiliaria.com/assets/app/crmy-512.png">
+<meta name="twitter:card" content="summary">
+<title>Guía · Conecta tu Meta y tu Google Ads al CRM</title>
+<link rel="icon" href="assets/crmy.svg">
+<style>
+  :root { --tinta: #0f172a; --suave: #475569; --linea: #e2e8f0; --azul: #2563eb; --fondo: #f8fafc; --ok: #16a34a; --aviso: #b45309; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--tinta); background: var(--fondo); }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  header img { width: 40px; height: 40px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0; }
+  h2 { font-size: 21px; margin: 40px 0 6px; padding-top: 8px; border-top: 2px solid var(--linea); }
+  .intro { color: var(--suave); margin: 6px 0 18px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+  nav a { background: #fff; border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; color: var(--tinta); text-decoration: none; font-size: 14px; }
+  .paso { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 16px 18px 14px 62px; margin: 12px 0; position: relative; }
+  .paso::before { content: counter(paso); counter-increment: paso; position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .pasos { counter-reset: paso; }
+  .paso h3 { margin: 2px 0 6px; font-size: 17px; }
+  .paso p, .paso ul, .paso ol { margin: 6px 0; }
+  .paso ul, .paso ol { padding-left: 20px; }
+  .ruta { font-weight: 600; }
+  code { background: #eef2ff; border-radius: 5px; padding: 1px 6px; font-size: 14px; word-break: break-all; }
+  .nota { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+  .ojo { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+  .tabla { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  .tabla td { border-top: 1px solid var(--linea); padding: 6px 4px; vertical-align: top; }
+  .tabla td:first-child { white-space: nowrap; padding-right: 12px; }
+  a { color: var(--azul); }
+  .pie { color: var(--suave); font-size: 14px; margin-top: 40px; }
+  @media print { body { background: #fff; } nav { display: none; } .paso { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="assets/crmy.svg" alt=""><h1>Conecta tu Meta y tu Google Ads a tu CRM</h1></header>
+  <p class="intro">Con esto los formularios de tus anuncios llegan solos a tu CRM como leads, y en <b>Publicidad</b> ves cuánto has gastado en cada campaña. Lo haces tú, desde tu computadora, con tus propias cuentas. <b>Nadie más recibe acceso a tus cuentas de Meta ni de Google</b>, tampoco quien te dio el CRM.</p>
+  <nav><a href="#meta">Facebook e Instagram (Meta)</a><a href="#google">Google Ads</a><a href="#dudas">Dudas comunes</a></nav>
+
+  <h2 id="meta">Facebook e Instagram (Meta) · unos 15 minutos</h2>
+  <p><b>Necesitas:</b> ser administrador de tu página de Facebook y de tu cuenta publicitaria, y hacerlo desde una computadora (en el celular no salen todas las opciones). Los nombres de los botones pueden cambiar un poco; si algo no aparece igual, busca la opción más parecida.</p>
+  <div class="pasos">
+    <div class="paso">
+      <h3>Ten tu portafolio comercial (Business Manager)</h3>
+      <p>Entra a <a href="https://business.facebook.com" target="_blank" rel="noopener">business.facebook.com</a>. Si no tienes uno, créalo con el nombre de tu inmobiliaria.</p>
+      <p>Ve a <span class="ruta">Configuración → Cuentas → Páginas</span> y revisa que esté tu página. Luego en <span class="ruta">Cuentas publicitarias</span>, que esté tu cuenta. Si falta alguna, usa <span class="ruta">Agregar → Agregar una página / cuenta que ya tienes</span>.</p>
+    </div>
+    <div class="paso">
+      <h3>Crea tu app (gratis, solo para ti)</h3>
+      <p>Entra a <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a> con tu misma cuenta de Facebook. La primera vez te pide registrarte como desarrollador: acepta y confirma tu correo o celular.</p>
+      <ol>
+        <li><span class="ruta">Crear app</span>. Nombre: por ejemplo <code>CRM de Mi Inmobiliaria</code>.</li>
+        <li>Si te pregunta el caso de uso, elige <b>Otro</b> y luego el tipo <b>Negocio</b>. Si no aparece "Otro", elige el que diga algo como <b>clientes potenciales / anuncios (Marketing API)</b>.</li>
+        <li>Cuando te pida el portafolio comercial, elige <b>el tuyo</b> (el del paso 1).</li>
+      </ol>
+      <p>No necesitas publicarla ni mandarla a revisión: se queda en modo <b>desarrollo</b>, y así funciona para tus propias páginas y cuentas.</p>
+    </div>
+    <div class="paso">
+      <h3>Crea un usuario del sistema</h3>
+      <p>En <a href="https://business.facebook.com/settings" target="_blank" rel="noopener">Configuración del negocio</a> ve a <span class="ruta">Usuarios → Usuarios del sistema → Agregar</span>.</p>
+      <p>Nombre: <code>CRM</code>. Rol: <b>Administrador</b>. Es un "usuario robot" de tu negocio: no es una persona y no puede entrar a tu Facebook.</p>
+    </div>
+    <div class="paso">
+      <h3>Dale acceso a tu página, tu cuenta publicitaria y tu app</h3>
+      <p>En ese usuario del sistema, toca <span class="ruta">Asignar activos</span> y agrega:</p>
+      <table class="tabla">
+        <tr><td><b>Páginas</b></td><td>tu página → <b>Control total</b> (o como mínimo: administrar la página y <b>clientes potenciales</b>).</td></tr>
+        <tr><td><b>Cuentas publicitarias</b></td><td>tu cuenta → <b>Ver rendimiento</b> (con eso basta para ver el gasto).</td></tr>
+        <tr><td><b>Apps</b></td><td>la app del paso 2 → <b>Control total</b> (o "Desarrollar app").</td></tr>
+      </table>
+      <p>Guarda los cambios.</p>
+    </div>
+    <div class="paso">
+      <h3>Genera el token</h3>
+      <p>En el mismo usuario del sistema toca <span class="ruta">Generar token</span>:</p>
+      <ol>
+        <li>App: la del paso 2.</li>
+        <li>Vencimiento: <b>Nunca</b>.</li>
+        <li>Marca estos permisos:
+          <code>pages_show_list</code> <code>pages_read_engagement</code> <code>pages_manage_metadata</code> <code>pages_manage_ads</code> <code>leads_retrieval</code> <code>ads_read</code> <code>business_management</code></li>
+        <li>Toca <b>Generar token</b> y <b>cópialo</b>. Es un texto muy largo que empieza con <code>EAA</code>. Meta solo te lo muestra una vez; si lo pierdes, generas otro.</li>
+      </ol>
+    </div>
+    <div class="paso">
+      <h3>Pégalo en tu CRM</h3>
+      <p>En tu CRM: <span class="ruta">Ajustes → Conexión con Facebook e Instagram → Pegar mi token → Conectar</span>.</p>
+      <p>El CRM te dice qué páginas y qué cuentas publicitarias encontró. Ahí mismo eliges a qué asesor le llegan los leads de cada página (o los dejas sin asignar y tú los repartes).</p>
+    </div>
+    <div class="paso">
+      <h3>Revisa el acceso a clientes potenciales (solo si el CRM te avisó)</h3>
+      <p>Si al conectar te salió <i>"No puede leer los formularios"</i>, tu página tiene restringido quién recibe los leads. En <span class="ruta">Configuración del negocio → Integraciones → Acceso a clientes potenciales</span>, elige tu página y agrega tu app <b>CRM</b> (pestaña CRM) o el usuario del sistema. Luego en tu CRM toca <b>Cambiar token</b> y pega el mismo token para que vuelva a revisar.</p>
+    </div>
+    <div class="paso">
+      <h3>Pruébalo</h3>
+      <p>Abre la <a href="https://developers.facebook.com/tools/lead-ads-testing" target="_blank" rel="noopener">herramienta de prueba de anuncios para clientes potenciales</a>, elige tu página y tu formulario y toca <b>Crear cliente potencial</b>. En unos 5 minutos aparece en tu CRM, en <b>Leads</b>, con origen "Meta Ads". Puedes borrarlo después.</p>
+      <p>Para ver tu gasto: en el CRM, <span class="ruta">Publicidad → Actualizar gasto</span>. Después se actualiza solo cada lunes.</p>
+    </div>
+  </div>
+  <div class="nota"><b>Tus leads de días anteriores:</b> en <span class="ruta">Ajustes → Conexión con Facebook e Instagram → Traer leads atrasados</span> puedes traer los de los últimos 90 días. Los que ya están no se duplican.</div>
+
+  <h2 id="google">Google Ads · unos 10 minutos</h2>
+  <p><b>Necesitas:</b> ser administrador de tu cuenta de Google Ads. Primero, en tu CRM ve a <span class="ruta">Ajustes → Conexión con Google Ads → Ver mi clave</span>. Ahí están los tres datos que vas a copiar.</p>
+  <div class="pasos">
+    <div class="paso">
+      <h3>Formularios de tus anuncios → leads en tu CRM</h3>
+      <p>En <a href="https://ads.google.com" target="_blank" rel="noopener">Google Ads</a>, abre tu formulario de clientes potenciales: <span class="ruta">Campañas → Recursos (Assets) → Formularios de clientes potenciales</span> → edita el formulario.</p>
+      <ol>
+        <li>Busca <b>Integración de webhook</b> (dentro de "Exportar clientes potenciales" u "Opciones de entrega").</li>
+        <li><b>URL del webhook:</b> pega el dato <b>1</b> de tu CRM.</li>
+        <li><b>Clave:</b> pega el dato <b>2</b> de tu CRM.</li>
+        <li>Toca <b>Enviar datos de prueba</b>: debe salir que se envió bien (la prueba no crea ningún lead).</li>
+        <li>Guarda. Repite en cada formulario que uses.</li>
+      </ol>
+    </div>
+    <div class="paso">
+      <h3>Tu gasto de Google en Publicidad</h3>
+      <ol>
+        <li>En tu CRM toca <b>Copiar script</b> (dato 3).</li>
+        <li>En Google Ads: <span class="ruta">Herramientas → Acciones masivas → Secuencias de comandos (Scripts) → +</span>.</li>
+        <li>Borra lo que trae y <b>pega</b> el script. Ponle nombre <code>CRM gasto</code>.</li>
+        <li>Toca <b>Autorizar</b> (te pide permiso con tu cuenta de Google), luego <b>Ejecutar</b>.</li>
+        <li>En <b>Frecuencia</b> elige <b>Diario</b> y guarda.</li>
+      </ol>
+      <p>En unos minutos tus campañas de Google aparecen en <b>Publicidad</b>, junto con las de Meta.</p>
+    </div>
+  </div>
+  <div class="ojo"><b>No compartas tu clave ni el script</b>: con ellos alguien podría meter leads o gasto falsos en tu CRM (no pueden ver nada tuyo). Si crees que alguien la tiene, en tu CRM toca <b>Cambiar mi clave</b> y vuelve a ponerla en Google.</div>
+
+  <h2 id="dudas">Dudas comunes</h2>
+  <p><b>¿Quien me dio el CRM puede ver o usar mis cuentas?</b> No. Tú conectas con tu propio usuario del sistema y tu propia clave. Ninguna pantalla del CRM muestra tu token, ni a ti después de pegarlo. Tus leads y tu gasto solo los ve tu equipo.</p>
+  <p><b>¿El CRM puede publicar o gastar en mi nombre?</b> No. Solo lee los formularios de tus anuncios y el gasto de tus campañas.</p>
+  <p><b>¿Cómo lo desconecto?</b> En el CRM: <span class="ruta">Ajustes → Desconectar</span>. Y si quieres cortarlo también desde Meta, borra el usuario del sistema <code>CRM</code> o quítale los activos.</p>
+  <p><b>Dejaron de llegar los leads.</b> En <span class="ruta">Ajustes → Conexión con Facebook e Instagram</span> el CRM muestra el último error. Lo más común: quitaron al usuario del sistema de la página, o se borró la app. Genera un token nuevo (paso 5) y pégalo con <b>Cambiar token</b>.</p>
+  <p><b>Tengo varias páginas o varias cuentas publicitarias.</b> Asígnalas todas al usuario del sistema (paso 4) y vuelve a pegar el token: el CRM las encuentra solas.</p>
+  <p class="pie">Si te atoras, manda captura de la pantalla donde te quedaste a quien te dio el CRM. <b>Nunca mandes tu token ni tu clave</b> por WhatsApp ni por correo.</p>
+</main>
+</body>
+</html>

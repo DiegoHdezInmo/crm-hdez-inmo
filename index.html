@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CRM · Hernández Inmobiliaria</title>
+  <link rel="icon" id="favicon" href="assets/logo-dark.svg" type="image/svg+xml">
+  <!-- App instalable (celular, tablet y computadora) -->
+  <link rel="manifest" id="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" id="apple-icon" href="icono.php?n=marca">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" id="apple-title" content="Hernández CRM">
+  <script>/* CRM sin marca: si en este equipo entró un asesor sin marca, no se muestra la de la inmobiliaria (tampoco en la app instalada). */
+    /* CRMy Inmobiliario: la marca para los clientes del CRM (dominio crmyinmobiliario.com o enlace de la guía con ?c=1). */
+    try { if (/[?&]c=1(&|$)/.test(location.search)) localStorage.setItem('crm-cliente', '1'); } catch (e) {}
+    try { if (/crmyinmobiliario\./.test(location.hostname) || localStorage.getItem('crm-sin-marca') || localStorage.getItem('crm-cliente')) { document.documentElement.classList.add('sin-marca'); document.title = 'CRMy Inmobiliario'; document.getElementById('favicon').href = 'assets/crmy.svg';
+      document.getElementById('manifest').href = 'manifest-crm.json'; document.getElementById('apple-icon').href = 'icono.php?n=crmy'; document.getElementById('apple-title').content = 'CRMy'; } } catch (e) {}</script>
+  <meta name="theme-color" content="#111418">
+  <link rel="stylesheet" href="css/styles.css?v=73">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="marca">
+        <div class="marca"><b>Hernández</b><small>Inmobiliaria · CRM</small></div>
+        <img src="assets/crmy.svg" alt="" class="neutra" id="brand-logo">
+        <div class="neutra"><b id="brand-nombre">CRMy</b><small>Inmobiliario</small></div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Secciones"></nav>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <h1 id="page-title">Inicio</h1>
+        <span class="sync" id="sync" hidden></span>
+        <div class="search">
+          <span class="search-ic" id="search-ic"></span>
+          <input type="search" id="global-search" placeholder="Buscar clientes o propiedades…  ( / )" autocomplete="off" aria-label="Buscar">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <button class="btn btn-ghost campana" id="simuladores" title="Simuladores de bancos" aria-label="Simuladores de bancos"></button>
+        <div class="menu-wrap">
+          <button class="btn btn-ghost campana" id="campana" aria-haspopup="true" aria-expanded="false" aria-label="Notificaciones"></button>
+          <div class="dropdown panel-avisos" id="panel-avisos" hidden></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="btn btn-primary" id="quick-add" aria-haspopup="true" aria-expanded="false"></button>
+          <div class="dropdown" id="quick-menu" hidden></div>
+        </div>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/config.js?v=73"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/store.js?v=73"></script>
+  <script src="js/ui.js?v=73"></script>
+  <script src="js/archivos.js?v=73"></script>
+  <script src="js/nube.js?v=73"></script>
+  <script src="js/ficha-pdf.js?v=73"></script>
+  <script src="js/contrato-exclusiva.js?v=73"></script>
+  <script src="js/views/dashboard.js?v=73"></script>
+  <script src="js/views/leads.js?v=73"></script>
+  <script src="js/views/propiedades.js?v=73"></script>
+  <script src="js/views/agenda.js?v=73"></script>
+  <script src="js/views/expedientes.js?v=73"></script>
+  <script src="js/views/ajustes.js?v=73"></script>
+  <script src="js/views/publicidad.js?v=73"></script>
+  <script src="js/views/clientes.js?v=73"></script>
+  <script src="js/mapa.js?v=73"></script>
+  <script src="js/views/bolsa.js?v=73"></script>
+  <script src="js/campana.js?v=73"></script>
+  <script src="js/simuladores.js?v=73"></script>
+  <script src="js/app.js?v=73"></script>
+</body>
+</html>

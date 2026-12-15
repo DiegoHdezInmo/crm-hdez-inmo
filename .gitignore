@@ -1,0 +1,14 @@
+# --- Privado: nunca a GitHub ---
+privado/
+js/config.js
+.env
+.env.*
+
+# --- Respaldos y paquetes armados ---
+publicar/
+supabase/respaldo-*.json
+*.zip
+
+# --- Archivos del sistema / herramientas locales ---
+.DS_Store
+.claude/
