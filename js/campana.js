@@ -13,7 +13,7 @@
   const tiempo = (iso) => new Date(iso).getTime() || 0;
 
   const origenDe = (l) => (l.meta ? l.meta.plataforma || 'Meta Ads' : l.origen || 'Página web');
-  const colorDe = (texto) => (/facebook|instagram|meta/i.test(texto) ? '#1877f2' : /google/i.test(texto) ? '#ea4335' : '#0089df');
+  const colorDe = (texto) => (/facebook|instagram|meta/i.test(texto) ? '#1877f2' : /google/i.test(texto) ? '#ea4335' : /tiktok/i.test(texto) ? '#111827' : '#0089df');
 
   C.notificaciones = () => {
     const yo = C.miId();
@@ -22,7 +22,7 @@
     const out = [];
     for (const l of C.db.leads) {
       if (!admin && l.asesor !== yo) continue;
-      if ((l.meta || l.google) && tiempo(l.creado) > desde) {
+      if ((l.meta || l.google || l.tiktok) && tiempo(l.creado) > desde) {
         out.push({ fecha: l.creado, lead: l, titulo: 'Nuevo lead · ' + origenDe(l) });
       }
       for (const a of l.actividades || []) {
@@ -52,7 +52,7 @@
       </button>`;
     }).join('');
     panel.innerHTML = `<div class="avisos-head"><b>Notificaciones</b><small>últimos ${DIAS} días</small></div>
-      <div class="avisos-lista">${filas || `<p class="avisos-vacio">Aquí verás los leads nuevos de Facebook, Instagram, Google Ads y tu página web${C.esAdmin() ? '' : ' que te asignen'}.</p>`}</div>
+      <div class="avisos-lista">${filas || `<p class="avisos-vacio">Aquí verás los leads nuevos de Facebook, Instagram, TikTok, Google Ads y tu página web${C.esAdmin() ? '' : ' que te asignen'}.</p>`}</div>
       <a class="avisos-pie" href="#/leads" data-avisos-todos>Ver todos los leads</a>`;
   };
 

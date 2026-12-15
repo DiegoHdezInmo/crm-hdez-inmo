@@ -351,6 +351,7 @@
           <div><div class="k">Última actividad</div><div class="v">${C.hace(l.actualizado)}</div></div>
           ${C.hayEquipo() ? `<div><div class="k">Asesor</div><div class="v ${l.asesor ? '' : 'warn'}">${C.esc(C.nombreAsesor(l.asesor))} · <a href="#" data-editar>cambiar</a></div></div>` : ''}
           ${l.meta ? `<div style="grid-column:1/-1"><div class="k">Anuncio de Meta</div><div class="v small">${[l.meta.campana && 'Campaña: ' + C.esc(l.meta.campana), l.meta.anuncio && 'Anuncio: ' + C.esc(l.meta.anuncio), l.meta.formulario && 'Formulario: ' + C.esc(l.meta.formulario), l.meta.pagina && 'Página: ' + C.esc(l.meta.pagina)].filter(Boolean).join('<br>') || '—'}</div></div>` : ''}
+          ${l.tiktok ? `<div style="grid-column:1/-1"><div class="k">Anuncio de TikTok</div><div class="v small">${[l.tiktok.campana && 'Campaña: ' + C.esc(l.tiktok.campana), l.tiktok.anuncio && 'Anuncio: ' + C.esc(l.tiktok.anuncio), l.tiktok.formulario && 'Formulario: ' + C.esc(l.tiktok.formulario)].filter(Boolean).join('<br>') || '—'}</div></div>` : ''}
           ${l.notas ? `<div style="grid-column:1/-1"><div class="k">Notas</div><div class="v" style="white-space:pre-wrap">${C.esc(l.notas)}</div></div>` : ''}
         </div></div></section>
 

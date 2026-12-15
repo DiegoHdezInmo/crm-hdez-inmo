@@ -175,6 +175,7 @@
   N.admin = (accion, datos) => funcion('equipo-admin', accion, datos);
   N.meta = (accion, datos) => funcion('meta-leads', accion, datos);
   N.publicidad = (accion, datos) => funcion('publicidad', accion, datos);
+  N.tiktok = (accion, datos) => funcion('tiktok', accion, datos); // solo Hernández
   /* Publicar en Facebook e Instagram (js/redes.js). Las fotos preparadas las borra la función al terminar. */
   N.redes = (accion, datos) => funcion('redes', accion, datos);
   N.subirFotoRedes = async (blob) => {
@@ -184,7 +185,7 @@
     return path;
   };
 
-  /* Gasto en publicidad (Meta y Google Ads): campañas y gasto por semana. Solo se lee; lo escribe la función "publicidad". */
+  /* Gasto en publicidad (Meta, Google Ads y TikTok): campañas y gasto por semana. Solo se lee; lo escribe la función "publicidad". */
   N.pub = { campanas: [], dias: [], semanas: [], asignadas: {}, cargado: false };
   /* Solo el administrador: a qué asesor le toca cada cuenta publicitaria (null = solo el administrador). */
   N.asignarCuenta = async (cuenta, asesor) => {
@@ -378,7 +379,7 @@
     if (actual) { Object.keys(actual).forEach((k) => delete actual[k]); Object.assign(actual, obj); }
     else {
       C.db[t].unshift(obj);
-      if (t === 'leads' && (obj.meta || obj.google) && Date.now() - new Date(obj.creado).getTime() < 15 * 60000) C.toast(`Nuevo lead de ${obj.meta ? obj.meta.plataforma || 'Meta' : obj.origen || 'Google'}: ${obj.nombre}`, 'ok', { label: 'Ver', fn: () => C.openLead(obj.id) });
+      if (t === 'leads' && (obj.meta || obj.google || obj.tiktok) && Date.now() - new Date(obj.creado).getTime() < 15 * 60000) C.toast(`Nuevo lead de ${obj.meta ? obj.meta.plataforma || 'Meta' : obj.origen || 'Google'}: ${obj.nombre}`, 'ok', { label: 'Ver', fn: () => C.openLead(obj.id) });
     }
     snap[t].set(obj.id, c);
     refrescar();

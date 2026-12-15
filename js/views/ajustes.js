@@ -53,6 +53,9 @@
           <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-meta-estado>${C.icon('settings', 14)}Páginas y conexión</button>${conectadas.length ? `<button class="btn btn-sm btn-ghost" data-meta-sync>Traer leads atrasados</button>` : ''}</div>
         </div></section>` : '';
 
+    // TikTok: por ahora solo la cuenta publicitaria de Hernández Inmobiliaria.
+    const tiktokCard = C.esDueno() ? '<section class="card"><div class="card-head"><h3>TikTok Ads</h3></div><div class="card-body stack small" data-tiktok><p class="muted"><span class="spinner"></span> Revisando la conexión…</p></div></section>' : '';
+
     const plantillasCard = admin ? `<section class="card"><div class="card-head"><h3>Plantillas de WhatsApp</h3><span class="spacer"></span><button class="btn btn-sm" data-pl-nueva>${C.icon('plus', 14)}Nueva</button></div><div class="card-body">
           ${C.plantillasWA().map((pl, i) => `<div class="pl-row"><div class="main-txt"><b>${C.esc(pl.nombre)}</b><span>${C.esc(pl.texto.replace(/\n/g, ' '))}</span></div><button class="icon-btn" data-pl-editar="${i}" title="Editar" aria-label="Editar">${C.icon('edit', 16)}</button><button class="icon-btn" data-pl-borrar="${i}" title="Eliminar" aria-label="Eliminar">${C.icon('trash', 16)}</button></div>`).join('')}
           <p class="small muted" style="margin-top:8px">Salen en el botón WhatsApp de cada lead, con su nombre y su propiedad ya escritos. Cada mensaje queda anotado en su historial.${Array.isArray(s.plantillasWA) ? ' <a href="#" data-pl-reset>Restaurar las originales</a>' : ''}</p>
@@ -84,6 +87,7 @@
         ${marcaCard}
         ${equipoCard}
         ${metaCard}
+        ${tiktokCard}
         ${plantillasCard}
         ${reciboCard}
         ${contratoCard}
@@ -665,6 +669,48 @@
           C.closeModal();
           if (C.nube.recargar) await C.nube.recargar();
           C.toast(`${r.nuevo} nuevos${r.actualizado ? `, ${r.actualizado} ya existían (se anotó en su historial)` : ''}${r.repetido ? `, ${r.repetido} ya estaban` : ''}${r.error ? `, ${r.error} con error` : ''}.`);
+        });
+        return false;
+      },
+    }));
+
+    /* ---------- TikTok Ads (solo Hernández) ---------- */
+    const pintarTiktok = async (dato) => {
+      const caja = root.querySelector('[data-tiktok]');
+      if (!caja) return;
+      let r = dato;
+      if (!r) { try { r = await C.nube.tiktok('estado'); } catch (err) { caja.innerHTML = `<p class="muted">No se pudo revisar la conexión con TikTok: ${C.esc(err.message)}</p>`; return; } }
+      if (!caja.isConnected) return;
+      const aviso = r.error ? `<p style="color:var(--warn)">${C.icon('alert', 14)} ${C.esc(r.error)}</p>` : '';
+      if (!r.conectado) {
+        caja.innerHTML = r.falta ? `<p>Falta guardar la clave de la app de TikTok en Supabase (<b>${C.esc(r.falta)}</b>).</p>`
+          : `<p>Conecta tu cuenta publicitaria para que los formularios de tus anuncios de TikTok lleguen solos al CRM y veas su gasto en <b>Publicidad</b>.</p>${aviso}
+            <div class="row wrap"><button class="btn btn-primary" data-tiktok-conectar>Conectar TikTok</button></div>`;
+        return;
+      }
+      const todas = (r.cuentas || []).every((c) => c.leads);
+      const leads = C.db.leads.filter((l) => l.tiktok).length;
+      caja.innerHTML = `${(r.cuentas || []).map((c) => `<div class="meta-row"><div class="main-txt"><b>${C.esc(c.nombre)}</b><div class="small muted">${c.leads ? 'Sus leads entran solos' : 'Sus leads todavía no llegan'}</div></div>${C.badge(c.leads ? 'Conectada' : 'Incompleta', c.leads ? '#16a34a' : '#d97706')}</div>`).join('')}
+        ${aviso}
+        ${C.equipo().length > 1 ? `<div class="field"><label for="tk-asesor">Sus leads van a</label><select id="tk-asesor" data-tiktok-asesor>${C.optsAsesores(false).map((o) => `<option value="${C.esc(o.value)}"${r.asesor === o.value ? ' selected' : ''}>${C.esc(o.label)}</option>`).join('')}</select></div>` : ''}
+        <div class="small muted">${leads} ${leads === 1 ? 'lead llegó' : 'leads llegaron'} de TikTok</div>
+        <div class="row wrap" style="gap:8px">${todas ? '<button class="btn btn-sm" data-tiktok-prueba>Mandar lead de prueba</button>' : '<button class="btn btn-sm btn-primary" data-tiktok-suscribir>Activar sus leads</button>'}<button class="btn btn-sm btn-ghost" data-tiktok-conectar>Volver a conectar</button></div>`;
+    };
+    if (C.esDueno()) pintarTiktok();
+    C.on(root, 'click', '[data-tiktok-conectar]', (e, btn) => cargando(btn, async () => { location.href = (await C.nube.tiktok('conectar')).url; }));
+    C.on(root, 'click', '[data-tiktok-suscribir]', (e, btn) => cargando(btn, async () => { pintarTiktok(await C.nube.tiktok('suscribir')); C.toast('Listo: los leads de TikTok entrarán solos'); }));
+    C.on(root, 'change', '[data-tiktok-asesor]', (e, sel) => { s.tiktokLeads = { asesor: sel.value }; C.save(); C.toast('Guardado'); });
+    C.on(root, 'click', '[data-tiktok-prueba]', () => C.formModal({
+      title: 'Lead de prueba de TikTok', submit: 'Mandar prueba',
+      fields: [
+        { name: 'formulario', label: 'ID del formulario', required: true, full: true },
+        '<p class="small muted full" style="margin:0">Es el número del formulario instantáneo en TikTok Ads Manager. TikTok inventa un contacto y lo manda como si fuera real; después lo puedes borrar.</p>',
+      ],
+      onSubmit: (d, form) => {
+        cargando(form.querySelector('[type=submit]'), async () => {
+          await C.nube.tiktok('prueba', { formulario: String(d.formulario).trim() });
+          C.closeModal();
+          C.toast('Prueba enviada: el lead debe aparecer en unos segundos');
         });
         return false;
       },

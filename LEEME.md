@@ -255,17 +255,22 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Correos que no traen datos del interesado quedan en Gmail con la etiqueta "CRM Inmuebles24 revisar".
 - Regla de iCloud ("Incluye en el asunto" REF:# → reenviar a Gmail) y programa de Gmail: INSTALADOS por Diego.
 
-## TikTok Ads (EN PROCESO, 15 dic 2026)
-- Diego creó TikTok Ads Manager "DIEGO HERNANDEZ ROMO_adv" (advertiser ID 7719434704327901204) y Business Center
+## TikTok Ads (app APROBADA e INSTALADO 15 dic 2026, v75; falta la clave, conectar y probar)
+- TikTok Ads Manager "DIEGO HERNANDEZ ROMO_adv" (advertiser ID 7719434704327901204) y Business Center
   "DIEGO HERNANDEZ ROMO_bc" (ID 7719434604356304917). Aún sin campañas ni forma de pago.
-- Cuenta de desarrollador solicitada en business-api.tiktok.com (revisión hasta 3 días).
-- App "CRM Hernandez Inmobiliaria" enviada a revisión (estado Pending). Redirect URL:
+- App "CRM Hernandez Inmobiliaria" (App ID 7719475977985720327), Approved. Redirect URL:
   https://jyeucmgpjqmjrqcvmvbx.supabase.co/functions/v1/tiktok
-  Permisos pedidos (mínimos): Ad account information, Reporting (Consolidated report + Upgraded Smart+ report),
-  Lead management (Leads retrieval + Test leads).
-- Pendiente cuando aprueben: Diego pega App ID/Secret en Supabase Secrets; función "tiktok" (callback OAuth con
-  auth_code, webhook de leads, gasto semanal en publicidad); leads → asesor Diego Hernández Romo + aviso a master;
-  regla de apellido; origen "TikTok Ads" en C.ORIGENES; probar con lead de prueba antes de lanzar anuncios.
+  Permisos: Ad account information, Reporting, Lead management (Leads retrieval + Test leads).
+- Función "tiktok" (Verify JWT APAGADO): conexión con pase de un solo uso, leads firmados (X-Open-Signature), gasto por día.
+  El permiso queda en la tabla claves (id "tiktok"); no caduca, solo deja de servir si se revoca en TikTok.
+  (El aviso de TikTok sobre renovar permisos antes del 31 ene 2027 es de las APIs Organic y TTO, no de esta.)
+- Único secreto que pega Diego: TIKTOK_APP_SECRET.
+- HECHO: función "tiktok", supabase/fase13-tiktok.sql (reloj del lunes 7:10) y archivos v75.
+- FALTA: 1) Diego guarda el secreto, 2) Ajustes → TikTok Ads → Conectar, 3) lead de prueba con el ID de un formulario.
+- Leads → Diego Hernández Romo (se cambia en Ajustes) + aviso a la master; origen "TikTok Ads".
+- La cuenta de TikTok debe estar en pesos (MXN); si no, el gasto no se mezcla y sale un aviso.
+- PENDIENTE: avisarle a TikTok las visitas agendadas. Ya se anotan en la tabla conversiones; para mandarlas se necesita un
+  "CRM Event Set" y su token, que se generan en el Events Manager de TikTok (no requiere otra revisión de la app).
 
 ## Eliminar clientes del CRM definitivamente (PUBLICADO 15 dic 2026, v70)
 - Clientes del CRM → tarjeta → "Eliminar definitivamente" (junto a Suspender). Hay que escribir el nombre del cliente.

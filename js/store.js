@@ -15,7 +15,7 @@ window.CRM = window.CRM || {};
     { id: 'ganado', nombre: 'Cerrado', color: '#16a34a' },
     { id: 'perdido', nombre: 'Perdido', color: '#dc2626' },
   ];
-  C.ORIGENES = ['Meta Ads', 'WhatsApp', 'Página web', 'Inmuebles24', 'Lamudi', 'Vivanuncios', 'Referido', 'Lona / letrero', 'Llamada directa', 'Visita a oficina', 'Otro'];
+  C.ORIGENES = ['Meta Ads', 'Google Ads', 'TikTok Ads', 'WhatsApp', 'Página web', 'Inmuebles24', 'Lamudi', 'Vivanuncios', 'Referido', 'Lona / letrero', 'Llamada directa', 'Visita a oficina', 'Otro'];
   C.CREDITOS = ['Contado', 'INFONAVIT', 'Cofinavit', 'FOVISSSTE', 'Bancario', 'Unamos Crédito', 'Otro'];
   C.INSTITUCIONES = ['INFONAVIT', 'FOVISSSTE', 'BBVA', 'Banorte', 'Santander', 'HSBC', 'Scotiabank', 'Banamex', 'Banregio', 'Otro'];
   C.PRIORIDADES = ['Alta', 'Media', 'Baja'];

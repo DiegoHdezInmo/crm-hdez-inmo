@@ -1,4 +1,4 @@
-/* Publicidad: gasto de las campañas de Meta y Google Ads por cuenta, por semana o por mes.
+/* Publicidad: gasto de las campañas de Meta, Google Ads y TikTok por cuenta, por semana o por mes.
    El administrador ve todas las cuentas (incluida la de Rubén, aunque no tenga propiedades);
    cada asesor solo las de la cuenta que se le asignó (la base de datos no le manda las demás). */
 (function (C) {

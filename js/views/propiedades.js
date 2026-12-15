@@ -244,7 +244,7 @@
   const palabrasProp = (p) => [...new Set(normal([p.titulo, p.colonia].join(' ')).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !PALABRAS_COMUNES.has(w)))];
   const parecido = (p, c) => { const n = normal(c.nombre); return palabrasProp(p).filter((w) => n.includes(w)).length; };
   const ESTADO_CAMP = { ACTIVE: 'Activa', ENABLED: 'Activa', PAUSED: 'Pausada', CAMPAIGN_PAUSED: 'Pausada', ADSET_PAUSED: 'Pausada', ARCHIVED: 'Archivada', DELETED: 'Eliminada', REMOVED: 'Eliminada', IN_PROCESS: 'En revisión', WITH_ISSUES: 'Con problemas' };
-  const nombrePlataforma = (c) => (c.plataforma === 'google' ? 'Google Ads' : 'Meta');
+  const nombrePlataforma = (c) => (c.plataforma === 'google' ? 'Google Ads' : c.plataforma === 'tiktok' ? 'TikTok Ads' : 'Meta');
   const presupuestoPub = (p) => {
     const pct = Math.round(C.comisionNuestra(p) * 0.2 * 100) / 100;
     return { pct, monto: Math.round(((Number(p.precio) || 0) * pct) / 100) };
@@ -271,7 +271,7 @@
         <button class="btn btn-sm btn-ghost" data-actualizar-gasto>Actualizar gasto</button></div>` : '';
     if (!ligadas.length) {
       return `<section class="card"><div class="card-head"><h3>Publicidad</h3><span class="spacer"></span><span class="muted small">Presupuesto ${C.money(pres.monto)}</span></div><div class="card-body">
-        <p class="small muted" style="margin:0">Liga las campañas de Meta Ads o Google Ads de esta propiedad y su gasto se registrará solo cada semana.</p>${botones}</div></section>`;
+        <p class="small muted" style="margin:0">Liga las campañas de Meta Ads, Google Ads o TikTok Ads de esta propiedad y su gasto se registrará solo cada semana.</p>${botones}</div></section>`;
     }
     return `<section class="card"><div class="card-head"><h3>Publicidad</h3><span class="spacer"></span><span class="muted small">${C.money(gastado)} gastado</span></div><div class="card-body">
       <div class="row" style="justify-content:space-between;gap:8px;padding:2px 0"><span>Presupuesto (${pres.pct}% del precio)</span><b>${C.money(pres.monto)}</b></div>
@@ -325,8 +325,14 @@
     try {
       const r = await C.nube.publicidad('sincronizar');
       const fallas = (r.meta || []).filter((x) => !x.ok);
+      // TikTok (solo Hernández): si falla, lo de Meta ya quedó actualizado.
+      let tiktok = '';
+      if (C.esDueno()) {
+        try { const t = await C.nube.tiktok('sincronizar'); tiktok = ((t.cuentas || []).find((x) => !x.ok) || {}).error || ''; } catch (err) { tiktok = err.message || 'TikTok no respondió'; }
+      }
       await C.nube.cargarPublicidad();
       if (fallas.length === (r.meta || []).length && fallas.length) C.toast('Meta no dio permiso para leer el gasto. Falta darle "ads_read" al usuario del sistema.', 'err');
+      else if (tiktok && !fallas.length) C.toast('Meta quedó actualizado, pero TikTok no: ' + tiktok, 'err');
       else C.toast(fallas.length ? `Gasto actualizado (${fallas.length} cuenta${fallas.length > 1 ? 's' : ''} sin permiso)` : 'Gasto actualizado', fallas.length ? 'err' : 'ok');
     } catch (e) {
       C.toast(e.message || 'No se pudo actualizar', 'err');
