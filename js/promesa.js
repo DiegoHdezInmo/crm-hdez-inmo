@@ -346,6 +346,9 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
   // Datos calculados: de qué campo salen (al tocarlos en el contrato se abre ese campo).
   const SALE_DE = { saldo: 'anticipo', diferencia: 'credito_monto', pena: 'pena_pct', c_estado_civil: 'c_civil', recibe: 'vendedor' };
   const campoDe = (k) => SALE_DE[k] || k;
+  // Lo que es de cada trato: se limpia al cambiar de comprador. El vendedor, el inmueble y tus datos se quedan.
+  const SE_QUEDA = ['banco', 'clabe', 'titular', 'municipio_firma', 'ejemplares', 'intermediacion_fecha', 'comision_cargo', 'intermediario', 'intermediario_rfc', 'aviso_web'];
+  const DEL_TRATO = (k) => !!CAMPOS[k] && CAMPOS[k].sec === 'operacion' && !SE_QUEDA.includes(k);
   const DEL_COMPRADOR = (k) => CAMPOS[k] && CAMPOS[k].sec === 'comprador';
 
   /* ---------- Lo guardado ----------
@@ -638,6 +641,11 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     const m = C.modal({
       title: 'Promesa de compraventa',
       body: `<div class="promesa"><div class="promesa-datos">
+          <div class="promesa-reinicio" data-reinicio hidden><b>¿Qué quieres reiniciar?</b>
+            <button type="button" class="btn" data-reiniciar="comprador"><span><b>Cambiar de comprador</b><small>Borra comprador, precio, apartado, pagos, fechas y testigos. Se quedan el vendedor, el inmueble y los cambios al texto.</small></span></button>
+            <button type="button" class="btn" data-reiniciar="todo"><span><b>Todo el contrato</b><small>Borra todo lo que escribiste aquí, también los cambios al texto. Se vuelve a llenar con lo que tiene el CRM.</small></span></button>
+            <button type="button" class="btn btn-ghost btn-sm" data-reinicio-no>Cancelar</button></div>
+          <div class="aviso-reg inc" data-cambio hidden><span>El precio, el apartado, los pagos y las fechas siguen siendo del comprador anterior. <a href="#" data-reiniciar="trato">Limpiarlos</a></span></div>
           <div class="seg seg-promesa" data-tabs>${SECCIONES.map((s) => `<button type="button" data-tab="${s.id}">${s.nombre}<i></i></button>`).join('')}</div>
           <form data-datos onsubmit="return false" autocomplete="off">
             ${SECCIONES.map((s) => `<div class="form-grid" data-sec="${s.id}" hidden>${s.id === 'comprador' ? C.field({ name: 'compradorId', label: 'Cliente comprador', type: 'select', buscar: true, options: clientes, empty: '— Sin asignar —', value: idComprador(prop(), g), full: true, hint: 'Elígelo de tus clientes y su nombre y correo se llenan solos.' }) : ''}${s.campos.map(campo).join('')}</div>`).join('')}
@@ -652,7 +660,7 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
         <div class="promesa-hoja"><p class="small muted">Lo <mark class="azul">azul</mark> se llena con tus datos y lo <mark>amarillo</mark> falta: tócalo para ir a su campo. <b>El resto del texto se edita aquí mismo</b>: toca un párrafo y escribe.</p>
           <div class="aviso-reg inc" data-propio hidden><span>Este contrato tiene cambios en el texto. <a href="#" data-original>Volver al machote</a></span></div>
           <iframe title="Contrato de promesa de compraventa"></iframe></div></div>`,
-      footer: `<span class="small muted promesa-estado"><b data-estado></b><span data-guardado></span></span><span class="spacer"></span>
+      footer: `<span class="small muted promesa-estado"><b data-estado></b><span data-guardado></span></span><button class="btn btn-ghost btn-sm" data-reinicio-abrir>Reiniciar</button><span class="spacer"></span>
         <button class="btn" data-print>${C.icon('printer', 15)}Imprimir / PDF</button><button class="btn" data-word>${C.icon('download', 15)}Descargar Word</button><button class="btn btn-primary" data-guardar>${C.icon('check', 15)}Guardar y cerrar</button>`,
     });
     m.querySelector('.modal').classList.add('modal-promesa');
@@ -738,7 +746,12 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     };
     form.addEventListener('input', (e) => { if (e.target.name && e.target.name !== 'compradorId') escribir(e.target); });
     form.addEventListener('change', (e) => {
-      if (e.target.name === 'compradorId') { g.compradorId = e.target.value; guardar(); pintar(); return; }
+      if (e.target.name === 'compradorId') {
+        const antes = idComprador(prop(), g);
+        g.compradorId = e.target.value; guardar(); pintar();
+        if (antes && antes !== e.target.value && Object.keys(g.datos).some(DEL_TRATO)) m.querySelector('[data-cambio]').hidden = false;
+        return;
+      }
       if (e.target.name) escribir(e.target);
       // Si la propiedad no tenía el propietario o la cuenta predial, también se le guardan.
       const a = { vendedor: 'propietario', cuenta_predial: 'cuentaPredial' }[e.target.name], pr = C.get('propiedades', id);
@@ -790,6 +803,35 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     // Safari no quita el cursor de la hoja al tocar un botón: se guarda el párrafo antes de que se cierre la ventana.
     ['pointerdown', 'mousedown'].forEach((ev) => m.addEventListener(ev, terminarEdicion, true));
 
+    /* Reiniciar: 'comprador' (otro cliente), 'trato' (ya se eligió al nuevo) o 'todo'. Se puede deshacer. */
+    const reiniciar = (que) => {
+      terminarEdicion(); clearTimeout(form._t);
+      const antes = copia({ datos: g.datos, compradores: g.compradores, compradorId: g.compradorId, texto: g.texto });
+      if (que === 'todo') {
+        g.datos = antes.datos.intermediario_rfc ? { intermediario_rfc: antes.datos.intermediario_rfc } : {};
+        g.texto = null;
+      } else Object.keys(g.datos).filter(DEL_TRATO).forEach((k) => { delete g.datos[k]; });
+      const nuevo = que === 'trato' ? idComprador(prop(), g) : '';
+      g.compradores = nuevo && g.compradores[nuevo] ? { [nuevo]: g.compradores[nuevo] } : {};
+      g.compradorId = nuevo;
+      guardarYa(); avisar = false;
+      C.promesa(prop(), que === 'todo' ? 'vendedor' : 'comprador'); // se vuelve a abrir ya limpio
+      C.toast(que === 'todo' ? 'Contrato reiniciado' : 'Listo para el nuevo comprador', 'ok', { label: 'Deshacer', fn: () => {
+        const r = C.promesaDe(id);
+        if (!r) return;
+        const abierta = C._modal && C._modal._promesa === id;
+        if (abierta) { C._modal._alCerrar = null; C._modal._soltar(); C.closeModal(); }
+        C.update('archivos', r.id, antes);
+        if (abierta) C.promesa(prop()); else if (C._drawerRender && C._drawer) C.drawer(C._drawerRender);
+        C.toast('Se recuperó lo que tenías');
+      } });
+    };
+    m._promesa = id;
+    const panel = m.querySelector('[data-reinicio]');
+    m.querySelector('[data-reinicio-abrir]').onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) panel.scrollIntoView({ block: 'nearest' }); };
+    m.querySelector('[data-reinicio-no]').onclick = () => { panel.hidden = true; };
+    C.on(m, 'click', '[data-reiniciar]', (e, b) => { e.preventDefault(); reiniciar(b.dataset.reiniciar); });
+
     let confirmar = false;
     m.querySelector('[data-original]').onclick = (e) => {
       e.preventDefault();
@@ -810,6 +852,7 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     const pintarLuego = () => setTimeout(pintarGuardado, 0);
     escuchar(true);
     let avisar = true;
+    m._soltar = () => { escuchar(false); clearTimeout(t); t = null; clearTimeout(form._t); };
     m._alCerrar = () => {
       pendientes(); escuchar(false); clearTimeout(form._t);
       if (tocado && avisar) C.toast('La promesa quedó guardada. Puedes continuarla después.');

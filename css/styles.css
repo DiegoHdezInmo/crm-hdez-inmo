@@ -735,3 +735,8 @@ td.warn, .v.warn { color: var(--warn); font-weight: 600; }
   .modal-promesa .modal-foot .spacer { display: none; } .modal-promesa .modal-foot .btn { flex: 1; justify-content: center; }
 }
 .promesa-estado b { font-weight: 600; } .promesa-estado [data-guardado]::before { content: "·"; margin: 0 6px; } .sync-promesa.error { color: var(--bad); }
+.promesa-reinicio { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+.promesa-reinicio [data-reiniciar] { height: auto; padding: 10px 12px; justify-content: flex-start; text-align: left; white-space: normal; }
+.promesa-reinicio small { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); } .promesa-reinicio [data-reinicio-no] { justify-self: start; }
+.promesa-datos [data-cambio] { margin: 0 0 12px; }
+@media (max-width: 860px) { .modal-promesa .modal-foot .promesa-estado { width: auto; flex: 1 1 60%; } .modal-promesa .modal-foot [data-reinicio-abrir] { flex: none; } }
