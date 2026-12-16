@@ -338,3 +338,10 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - 15 dic 2026: `META_PAGES_TOKEN` guardado (acción `estado`: no falta ningún permiso, ve las tres páginas y sus Instagram) y v74 subida a Hostinger.
 - 15 dic 2026: primera publicación real (Casa Carrara, hecha por Diego) en Facebook e Instagram de Hernández Inmobiliaria. Facebook se ve sin sesión. Instagram pide iniciar sesión porque TODA la cuenta @hernandez_inmobiliaria1 tiene edad mínima de 18 (ajuste de Instagram, no del CRM); las cuentas de Zapopan y Miguel no lo tienen.
 - FALTA: probar con las cuentas de Miguel y Rubén, y que Miguel comparta su página y su Instagram con permiso Contenido.
+
+## Google Analytics en la página web (15 dic 2026)
+- Propiedad GA4 "HERNANDEZ INMOBILIARIA", ID de medición G-PHWKMD87KP (es público, no es secreto). Instalado y comprobado: la visita de prueba salió en Tiempo real.
+- `/assets/analytics-20261215.js` en index.html y en las 7 fichas `propiedad/*/index.html`, junto al píxel de Meta. Solo cuenta en hernandezinmobiliaria.com.
+- Mide: page_view (lo manda Google solo, también al cambiar de sección: NO mandar page_view a mano o se duplica), view_item (ficha), clic_whatsapp, clic_telefono, clic_correo y generate_lead (solo si Web3Forms confirma). Sin datos del cliente, sin señales de Google ni anuncios personalizados.
+- Aviso de privacidad actualizado (paquete `index-crm20261215b.js`) y código fuente en `Pagina Web Hdez Inmo/sitio-web`.
+- Archivos publicados: `Pagina Web Hdez Inmo/analytics-2026-12-15`. Versión anterior para regresar: `Pagina Web Hdez Inmo/pixel-meta-2026-12-15`. Al cambiar html hay que limpiar la caché en Hostinger (hosting_cache_clear).
