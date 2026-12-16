@@ -171,6 +171,7 @@ Leído el contrato, LAS PARTES lo firman en dos ejemplares, uno para cada una, e
 
   /* ---------- Campos ---------- */
   const COBRO = ['Cada quien le factura y cobra su parte al propietario', 'El que captó cobra todo y le paga al otro'];
+  const ANEXO = ['En blanco, para llenarlo a mano', 'Con las propiedades del CRM'];
   const SECCIONES = [
     { nombre: 'Tus datos', campos: [
       { name: 'titular', label: 'Tu nombre completo', full: true },
@@ -192,6 +193,7 @@ Leído el contrato, LAS PARTES lo firman en dos ejemplares, uno para cada una, e
       { name: 'ejemplo', label: 'Precio para el ejemplo ($)', type: 'number', full: true }] },
     { nombre: 'Acuerdos', campos: [
       { name: 'cobro', label: '¿Cómo se cobra la comisión?', type: 'select', options: COBRO, full: true },
+      { name: 'anexo', label: 'Propiedades del Anexo A', type: 'select', options: ANEXO, full: true },
       { name: 'fecha', label: 'Fecha de firma', type: 'date' },
       { name: 'municipio_firma', label: 'Municipio donde se firma' },
       { name: 'testigo1', label: 'Testigo 1', opcional: true },
@@ -212,7 +214,9 @@ Leído el contrato, LAS PARTES lo firman en dos ejemplares, uno para cada una, e
   const machote = () => { const r = registro(); return (r && typeof r.machote === 'string' && r.machote.trim()) || C.COMISION_MERCANTIL; };
   C.comisionPropia = () => machote() !== C.COMISION_MERCANTIL;
 
-  const companero = () => C.equipo().find((e) => C.PAR_REPARTO.includes(e.user_id) && e.user_id !== C.miId()) || {};
+  // C.PAR_REPARTO = [Diego asesor, Miguel]. Aquí se entra con la cuenta master, que no es ninguna de las dos:
+  // no se puede comparar con C.miId().
+  const companero = () => C.equipo().find((e) => e.user_id === C.PAR_REPARTO[1]) || {};
   const deCRM = () => {
     const a = companero();
     const prom = (C.db.archivos || []).find((x) => x.promesa && x.datos && x.datos.intermediario_rfc);
@@ -220,7 +224,7 @@ Leído el contrato, LAS PARTES lo firman en dos ejemplares, uno para cada una, e
       titular: 'Diego Hernández Romo', titular_rfc: prom ? prom.datos.intermediario_rfc : '', titular_correo: C.db.settings.email || '', titular_domicilio: '',
       asesor: a.nombre || '', asesor_rfc: '', asesor_correo: a.email || '', asesor_domicilio: '',
       total: 5, publicidad: 1, otro_captador: 2, otro_vendedor: 2, mismo_captador: 3, mismo_otro: 1, ejemplo: 5000000,
-      cobro: COBRO[1], fecha: C.hoy(), municipio_firma: 'Zapopan', testigo1: '', testigo2: '',
+      cobro: COBRO[1], anexo: ANEXO[0], fecha: C.hoy(), municipio_firma: 'Zapopan', testigo1: '', testigo2: '',
     };
   };
   const num = (x) => Number(x) || 0;
@@ -244,19 +248,22 @@ Leído el contrato, LAS PARTES lo firman en dos ejemplares, uno para cada una, e
     return o;
   };
   // Anexo A: las propiedades en venta que opcionó alguno de los dos y que todavía no se venden.
-  const anexo = (o) => {
-    const yo = C.miId(), limpio = (s) => String(s || '').replace(/[|{}*\n]+/g, ' ').trim();
+  // Por ahora sale en blanco (así lo pidió Diego); se cambia en la ventana del contrato.
+  const anexo = (o, v) => {
+    const vacio = `| ${[FALTA, FALTA, FALTA, FALTA, FALTA].join(' | ')} |`;
+    if (v.anexo !== ANEXO[1]) return [vacio, vacio, vacio].join('\n');
+    const limpio = (s) => String(s || '').replace(/[|{}*\n]+/g, ' ').trim();
     const filas = C.db.propiedades.filter((p) => p.operacion !== 'Renta' && !['Vendida', 'Rentada'].includes(p.estatus) && C.PAR_REPARTO.includes(p.opciono)).map((p) => {
       const d = p.contratoExclusiva && p.contratoExclusiva.datos && p.contratoExclusiva.datos.fecha;
-      return `| ${limpio(p.titulo)} | ${p.opciono === yo ? o.TITULAR : o.ASESOR} | ${d ? C.fecha(d) : FALTA} | ${limpio(C.precioTxt(p))} | ${C.comisionNuestra(p) ? C.comisionNuestra(p) + '%' : FALTA} |`;
+      return `| ${limpio(p.titulo)} | ${p.opciono === C.PAR_REPARTO[1] ? o.ASESOR : o.TITULAR} | ${d ? C.fecha(d) : FALTA} | ${limpio(C.precioTxt(p))} | ${C.comisionNuestra(p) ? C.comisionNuestra(p) + '%' : FALTA} |`;
     });
-    return filas.length ? filas.join('\n') : `| ${FALTA} | ${FALTA} | ${FALTA} | ${FALTA} | ${FALTA} |`;
+    return filas.length ? filas.join('\n') : vacio;
   };
   const llenar = (texto, v) => {
     const o = valores(v), caso = { cada_quien: v.cobro !== COBRO[1], uno_cobra: v.cobro === COBRO[1] };
     return String(texto).replace(/\r/g, '').split('\n').filter((l) => { const c = /^\{\?(\w+)\}/.exec(l); return !c || !(c[1] in caso) || caso[c[1]]; })
       .map((l) => l.replace(/^\{\?(\w+)\}/, (m, k) => (k in caso ? '' : m)))
-      .map((l) => (l.trim() === '{propiedades}' ? anexo(o) : l.replace(/\{(\w+)\}/g, (m, k) => (k in o ? String(o[k]).replace(/[{}*|]/g, '') || FALTA : m))))
+      .map((l) => (l.trim() === '{propiedades}' ? anexo(o, v) : l.replace(/\{(\w+)\}/g, (m, k) => (k in o ? String(o[k]).replace(/[{}*|]/g, '') || FALTA : m))))
       .join('\n');
   };
   const faltan = (v) => Object.keys(CAMPOS).filter((k) => !CAMPOS[k].opcional && (v[k] == null || String(v[k]).trim() === ''));

@@ -373,3 +373,4 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - v80 se publicó desde otra sesión y no estaba en este repo. Antes de publicar, comparar lo que está en línea con esta carpeta.
 - v81: texto nuevo con la Tercera Bis (Propiedades Compartidas; 50% después de publicidad si el otro trae al comprador), el 1% se aparta y se liquida con comprobantes, cobra el Captador y puede recibir apartados. Se quitaron los campos `administra` y `sobrante`. El texto propio guardado gana: para ver el nuevo hay que tocar "Restaurar el original".
 - Texto anterior: `privado/comision-mercantil-texto-anterior-2026-12-16.txt`. Pendiente de Diego: abogado y contador.
+- v82: el Anexo A y los datos del asesor comparaban con la cuenta master y ponían a Miguel como captador de todo. Ahora usan `C.PAR_REPARTO[1]`. El Anexo A sale en blanco (3 renglones) mientras no se elija "Con las propiedades del CRM" en la ventana del contrato.
