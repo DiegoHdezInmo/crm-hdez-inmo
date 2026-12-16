@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hernandezinmobiliaria.com/sitemap.xml

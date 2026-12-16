@@ -1,0 +1,17 @@
+# Hernández Inmobiliaria
+
+> Inmobiliaria de Guadalajara, Jalisco, México. Casas y departamentos en venta y renta en Guadalajara y Zapopan, con más de 5 años de experiencia.
+
+- Teléfono y WhatsApp: +52 333 315 9117
+- Correo: contacto@hernandezinmobiliaria.com
+- Horario de atención: lunes a domingo, 9:00 a 19:00
+- Zona de trabajo: Guadalajara, Zapopan y zona metropolitana
+
+## Páginas
+
+- [Propiedades disponibles](https://hernandezinmobiliaria.com/propiedades): catálogo actual con precio, ubicación y características. Los precios y la disponibilidad cambian: consulta siempre esta página.
+- [Vende o renta tu propiedad](https://hernandezinmobiliaria.com/vende-o-renta-tu-propiedad): valuación, promoción y acompañamiento para propietarios.
+- [Servicios](https://hernandezinmobiliaria.com/servicios): búsqueda de propiedades, asesoría legal y financiera, compraventa, administración de rentas, valuación y asesoría para inversionistas.
+- [Nosotros](https://hernandezinmobiliaria.com/nosotros)
+- [Contacto](https://hernandezinmobiliaria.com/contacto)
+- [Mapa del sitio](https://hernandezinmobiliaria.com/sitemap.xml)

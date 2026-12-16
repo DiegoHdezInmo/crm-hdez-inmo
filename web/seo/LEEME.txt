@@ -1,0 +1,9 @@
+Lo que está publicado en hernandezinmobiliaria.com desde el 15 de diciembre de 2026 (SEO).
+La versión anterior completa está en analytics-2026-12-15/ ; su .htaccess, en respaldo-htaccess-anterior.txt.
+
+Para volver atrás: subir respaldo-htaccess-anterior.txt como .htaccess y los index.html de analytics-2026-12-15/ ; limpiar la caché del CDN.
+
+api/pagina.php   arma cada página con título, texto y datos (propiedades en vivo del CRM)
+api/mapa.php     /sitemap.xml
+api/partes/      copia de cómo se ven las secciones fijas. Si cambia el texto de una sección en la app, hay que volver a sacar su copia.
+assets/index-crm20261215c.js   la app: títulos nuevos y sin parpadeo al entrar

@@ -345,3 +345,13 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Mide: page_view (lo manda Google solo, también al cambiar de sección: NO mandar page_view a mano o se duplica), view_item (ficha), clic_whatsapp, clic_telefono, clic_correo y generate_lead (solo si Web3Forms confirma). Sin datos del cliente, sin señales de Google ni anuncios personalizados.
 - Aviso de privacidad actualizado (paquete `index-crm20261215b.js`) y código fuente en `Pagina Web Hdez Inmo/sitio-web`.
 - Archivos publicados: `Pagina Web Hdez Inmo/analytics-2026-12-15`. Versión anterior para regresar: `Pagina Web Hdez Inmo/pixel-meta-2026-12-15`. Al cambiar html hay que limpiar la caché en Hostinger (hosting_cache_clear).
+
+## SEO de la página web (PUBLICADO 15 dic 2026)
+- Publicado: `Pagina Web Hdez Inmo/seo-2026-12-15` (copia en `web/seo/`). Para regresar: subir `respaldo-htaccess-anterior.txt` como `.htaccess`, los html de `analytics-2026-12-15` y limpiar la caché.
+- `.htaccess`: la raíz la comparten la página y app.; por eso cada regla nueva revisa el dominio. www → sin www (301); enlaces viejos con guion bajo → /propiedades (301); lo que no existe → 404.
+- `api/pagina.php` arma cada página con título, descripción, canonical, datos schema.org y el contenido visible; la app lo reemplaza al cargar. Usa los datos públicos de `api/propiedades.php`: lo que se publica u oculta en el CRM se refleja solo (hasta unos 10 min por las cachés). Si el CRM no responde, entrega la página como antes.
+- `api/partes/*.php`: copia de las secciones fijas. Si cambia un texto de la app, actualizar también su parte. Al cambiar el nombre del paquete js, cambiarlo en index.html y en las 7 fichas (respaldo).
+- `/sitemap.xml` (dinámico), `/robots.txt`, `/llms.txt`.
+- Cobalto, Cygnus 3, Adhara y Andrómeda: solo "Zapopan Norte", también en los datos para Google.
+- Comprobado con la prueba de resultados enriquecidos de Google (entra el Googlebot real). Si alguien finge ser Googlebot, el CDN de Hostinger da 403: es normal.
+- Pendiente de Diego: ficha de Google como negocio de servicio en zona (dirección oculta) y Search Console (enviar sitemap).

@@ -1,0 +1,52 @@
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# --- Solo hernandezinmobiliaria.com. El CRM (app.) usa esta misma carpeta: cada regla revisa el dominio. ---
+	# Una sola direccion: sin www.
+	RewriteCond %{HTTP_HOST} ^www\.hernandezinmobiliaria\.com$ [NC]
+	RewriteRule ^ https://hernandezinmobiliaria.com%{REQUEST_URI} [R=301,L]
+
+	# Enlaces de la pagina anterior (todos llevan guion bajo: /depa_santora_renta) que Google todavia muestra.
+	RewriteCond %{HTTP_HOST} ^hernandezinmobiliaria\.com$ [NC]
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^[a-z0-9-]+(_[a-z0-9-]+)+/?$ /propiedades [R=301,L,NC]
+
+	RewriteCond %{HTTP_HOST} ^hernandezinmobiliaria\.com$ [NC]
+	RewriteRule ^sitemap\.xml$ api/mapa.php [L]
+
+	# Inicio y propiedades: con su titulo, texto y datos.
+	RewriteCond %{HTTP_HOST} ^hernandezinmobiliaria\.com$ [NC]
+	RewriteRule ^(index\.html)?$ api/pagina.php [L]
+	RewriteCond %{HTTP_HOST} ^hernandezinmobiliaria\.com$ [NC]
+	RewriteRule ^propiedad(/.*)?$ api/pagina.php [L]
+
+	# Las demas secciones, y 404 para lo que no existe.
+	RewriteCond %{HTTP_HOST} ^hernandezinmobiliaria\.com$ [NC]
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^ api/pagina.php [L]
+
+	# Como antes, para los demas dominios.
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header set X-Powered-By "Hostinger Horizons"
+
+	# Cache everything on CDN by default
+	Header set Cache-Control "public, s-maxage=604800, max-age=0"
+
+	# Cache in browser all assets
+	<If "%{REQUEST_URI} =~ m#^/assets/.*$#">
+		Header set Cache-Control "public, max-age=604800"
+	</If>
+
+	# Paginas con datos del CRM: el CDN las guarda solo 5 minutos.
+	<FilesMatch "^(pagina|mapa)\.php$">
+		Header set Cache-Control "public, s-maxage=300, max-age=0"
+	</FilesMatch>
+</IfModule>
