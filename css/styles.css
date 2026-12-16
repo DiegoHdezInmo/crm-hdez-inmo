@@ -709,3 +709,29 @@ td.warn, .v.warn { color: var(--warn); font-weight: 600; }
 .redes-res { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
 .redes-res.ok svg { color: #16a34a; }
 .redes-res.mal svg { color: #dc2626; }
+
+/* Promesa de compraventa: datos a la izquierda y la hoja a la derecha (js/promesa.js) */
+.modal.modal-promesa { width: min(1320px, 100%); height: calc(100vh - 40px); }
+.modal-promesa .modal-body { flex: 1; min-height: 0; overflow: hidden; display: flex; }
+.modal-promesa .modal-foot { align-items: center; }
+.promesa { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(330px, 420px) minmax(0, 1fr); gap: 18px; }
+.promesa-datos { overflow-y: auto; min-height: 0; padding: 2px 8px 2px 2px; }
+.promesa-datos .aviso-reg { margin: 12px 0 0; }
+.promesa-datos [hidden], .promesa-hoja [hidden] { display: none !important; }
+.seg.seg-promesa { display: flex; position: sticky; top: -2px; z-index: 2; margin-bottom: 14px; }
+.seg-promesa button { flex: 1; justify-content: center; padding: 0 6px; white-space: nowrap; }
+.seg-promesa button i { font-style: normal; font-size: 10.5px; line-height: 16px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: #fef08a; color: #713f12; }
+.promesa-hoja { display: flex; flex-direction: column; min-height: 0; }
+.promesa-hoja > p { margin: 0 0 8px; }
+.promesa-hoja mark { background: #fef08a; border-radius: 3px; padding: 0 3px; } .promesa-hoja mark.azul { background: #e0f2fe; }
+.promesa-hoja iframe { flex: 1; min-height: 0; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #e5e7eb; }
+.promesa-guia { margin: 14px 0 4px; color: var(--ink-2); } .promesa-guia summary { cursor: pointer; font-weight: 600; } .promesa-guia ul { margin: 8px 0 0; padding-left: 18px; } .promesa-guia li { margin: 3px 0; }
+@media (max-width: 860px) {
+  .modal-promesa .modal-body { overflow-y: auto; display: block; }
+  .modal-promesa .modal-foot { flex-wrap: wrap; } .modal-promesa .promesa-estado { width: 100%; }
+  .promesa { display: block; } .promesa-datos { overflow: visible; padding: 0; } .promesa-hoja { margin-top: 16px; } .promesa-hoja iframe { flex: none; height: 70vh; }
+  .modal.modal-promesa { min-width: 0; max-width: 100%; } .promesa, .promesa-datos, .promesa-hoja { min-width: 0; }
+  .seg.seg-promesa { display: grid; grid-template-columns: 1fr 1fr; position: static; } .seg-promesa button { flex-direction: row; min-height: 38px; gap: 6px; }
+  .modal-promesa .modal-foot .spacer { display: none; } .modal-promesa .modal-foot .btn { flex: 1; justify-content: center; }
+}
+.promesa-estado b { font-weight: 600; } .promesa-estado [data-guardado]::before { content: "·"; margin: 0 6px; } .sync-promesa.error { color: var(--bad); }

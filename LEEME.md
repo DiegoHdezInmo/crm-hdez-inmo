@@ -355,3 +355,13 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Cobalto, Cygnus 3, Adhara y Andrómeda: solo "Zapopan Norte", también en los datos para Google.
 - Comprobado con la prueba de resultados enriquecidos de Google (entra el Googlebot real). Si alguien finge ser Googlebot, el CDN de Hostinger da 403: es normal.
 - Pendiente de Diego: ficha de Google como negocio de servicio en zona (dirección oculta) y Search Console (enviar sitemap).
+
+## Promesa de compraventa en cada propiedad (v77 · 16 dic 2026 · PUBLICADO)
+- `js/promesa.js`. Botón y tarjeta "Promesa de compraventa" en la ficha de las propiedades en Venta. Solo Hernández y solo el administrador (lleva RFC, CURP, CLABE y domicilios).
+- Machote: `C.PROMESA_COMPRAVENTA` (documento de Claude de Diego). `{dato}` se llena solo; un renglón con `{?caso}` solo sale en ese caso. Se puede cambiar para todas en Ajustes (`settings.promesaCompraventa`) o solo en una propiedad, escribiendo en la hoja.
+- Datos: propiedad, contrato de exclusiva, expediente y cliente. Lo que se escribe en el contrato manda. No cambia la etapa ni la propiedad del cliente (para no disparar avisos de conversión); solo guarda propietario y cuenta predial si la propiedad no los tenía.
+- Se guarda en `archivos` con `promesa: true` y sin `expId` (por eso solo la lee el administrador; no hizo falta SQL). Un registro por propiedad, solo con lo escrito a mano. No cuenta como archivo.
+- Borrador: se guarda solo y también al cerrar, cambiar de app o recargar; botón "Guardar y cerrar". Dice "Guardado" cuando ya llegó a la nube (evento `crm-guardado` de nube.js).
+- Word con la misma plantilla de la exclusiva (`C.docx`), tamaño carta. PDF con Imprimir.
+- Pendiente de Diego: que su abogado o notario valide el machote. No sirve para preventa, terrenos ni venta de un desarrollador.
+- Para subir archivos: la llave de Hostinger dura 6 horas; si da 403 hay que pedir otra.

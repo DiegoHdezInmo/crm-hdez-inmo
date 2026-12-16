@@ -178,13 +178,17 @@
     return new Blob([...partesZip, ...central, new Uint8Array(fin.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   };
   let plantilla = null;
-  C.contratoWord = async (texto) => {
+  const traerPlantilla = async () => {
     if (!plantilla) {
       const r = await fetch(PLANTILLA + '?v=1');
       if (!r.ok) throw new Error('No se pudo cargar el machote');
       plantilla = await r.arrayBuffer();
     }
-    const archivos = leerZip(plantilla.slice(0));
+    return plantilla.slice(0);
+  };
+  C.docx = { plantilla: traerPlantilla, leer: leerZip, armar: armarZip, esc: xmlEsc }; // también lo usa js/promesa.js
+  C.contratoWord = async (texto) => {
+    const archivos = leerZip(await traerPlantilla());
     const doc = archivos.find((a) => a.nombre === 'word/document.xml');
     const xml = new TextDecoder().decode(doc.datos);
     if (!xml.includes('<!--CUERPO-->')) throw new Error('Plantilla sin marca');

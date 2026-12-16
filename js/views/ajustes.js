@@ -8,7 +8,7 @@
     const limite = 5 * 1024 * 1024;
     const pct = Math.min(100, (bytes / limite) * 100);
     const fotos = C.db.propiedades.reduce((n, p) => n + (p.fotos || []).length, 0);
-    const archivos = (C.db.archivos || []).filter((a) => !a.simulador);
+    const archivos = (C.db.archivos || []).filter((a) => !a.simulador && !a.promesa);
     const pesoArchivos = archivos.reduce((n, a) => n + (a.tamano || 0), 0);
     const ids = new Set(C.equipo().map((m) => m.user_id));
     const sinAsignar = C.db.leads.filter((l) => !l.asesor).length;
@@ -76,6 +76,11 @@
           <p>El machote con el que sale el contrato de exclusividad de cada propiedad (Propiedades → <b>Contrato de exclusiva</b>). Los datos entre llaves se llenan solos.</p>
           <div class="row wrap"><button class="btn" data-contrato-editar>${C.icon('edit', 15)}Editar machote</button>${typeof s.contratoExclusiva === 'string' && s.contratoExclusiva.trim() ? '<button class="btn btn-ghost" data-contrato-reset>Restaurar el original</button>' : ''}</div>
         </div></section>` : '';
+    const promesaPropia = typeof s.promesaCompraventa === 'string' && !!s.promesaCompraventa.trim();
+    const promesaCard = admin && !cliente ? `<section class="card"><div class="card-head"><h3>Promesa de compraventa</h3>${promesaPropia ? '<span class="badge">Propio</span>' : ''}</div><div class="card-body stack small">
+          <p>El machote con el que sale la promesa de compraventa de cada propiedad. Si lo cambias aquí, cambia en todas, menos en las que ya les editaste el texto.</p>
+          <div class="row wrap"><button class="btn" data-promesa-editar>${C.icon('edit', 15)}Editar machote</button>${promesaPropia ? '<button class="btn btn-ghost" data-promesa-reset>Restaurar el original</button>' : ''}</div>
+        </div></section>` : '';
     const clientesCard = C.esDueno() ? `<section class="card"><div class="card-head"><h3>Clientes del CRM</h3></div><div class="card-body stack small">
           <p>Inmobiliarias y asesores a los que les vendes el CRM. Cada uno tiene su propio espacio: no ves sus clientes y ellos no ven los tuyos.</p>
           <div class="row"><a class="btn" href="#/clientes">${C.icon('star', 15)}Ver clientes del CRM</a></div>
@@ -91,6 +96,7 @@
         ${plantillasCard}
         ${reciboCard}
         ${contratoCard}
+        ${promesaCard}
         ${!admin ? `<section class="card"><div class="card-head"><h3>Tu perfil</h3></div><div class="card-body"><div class="info-grid">
           <div><div class="k">Nombre</div><div class="v">${C.esc(C.miNombre())}</div></div>
           ${C.sinMarca() ? '' : `<div><div class="k">Inmobiliaria</div><div class="v">${C.esc(s.empresa)}</div></div>
@@ -405,6 +411,25 @@
     C.on(root, 'click', '[data-contrato-reset]', async () => {
       if (!(await C.confirm('¿Volver al machote original del contrato? Se pierden tus cambios al texto.', { ok: 'Restaurar', danger: false }))) return;
       s.contratoExclusiva = ''; C.save(); C.render(); C.toast('Machote original restaurado');
+    });
+
+    /* ---------- Machote de la promesa de compraventa ---------- */
+    C.on(root, 'click', '[data-promesa-editar]', () => C.formModal({
+      title: 'Machote de la promesa de compraventa', submit: 'Guardar machote',
+      fields: [
+        { name: 'texto', label: 'Texto del contrato', type: 'textarea', rows: 20, value: promesaPropia ? s.promesaCompraventa : C.PROMESA_COMPRAVENTA, full: true },
+        '<div class="field full"><small>Lo que va entre llaves, como <code>{vendedor}</code> o <code>{precio}</code>, se llena solo: no lo borres. Un renglón que empieza con <code>{?credito}</code> o <code>{?con_gravamen}</code> solo sale en ese caso. <b>**texto**</b> va en negritas.</small></div>',
+      ],
+      onMount: (m) => { m.querySelector('.modal').style.width = 'min(900px, 100%)'; },
+      onSubmit: (d) => {
+        if (!d.texto.trim()) { C.toast('El machote no puede quedar vacío', 'err'); return false; }
+        s.promesaCompraventa = d.texto.trim() === C.PROMESA_COMPRAVENTA.trim() ? '' : d.texto;
+        C.save(); C.render(); C.toast('Machote guardado');
+      },
+    }));
+    C.on(root, 'click', '[data-promesa-reset]', async () => {
+      if (!(await C.confirm('¿Volver al machote original de la promesa? Se pierden tus cambios al texto.', { ok: 'Restaurar', danger: false }))) return;
+      s.promesaCompraventa = ''; C.save(); C.render(); C.toast('Machote original restaurado');
     });
 
     /* ---------- Machote del recibo de apartado ---------- */

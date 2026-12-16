@@ -69,7 +69,7 @@
   C.DOCS_VENDEDOR = ['INE', 'CURP', 'Constancia de situación fiscal', 'Acta de nacimiento', 'Acta de matrimonio (en su caso)', 'Comprobante de domicilio'];
   C.DOCS_INMUEBLE = ['Escritura original o segundo testimonio', 'Predial de la propiedad', 'Opinión de valor o estudio de mercado'];
   C.DOCS_CONYUGE = ['INE del cónyuge', 'CURP del cónyuge', 'Constancia de situación fiscal del cónyuge', 'Acta de nacimiento del cónyuge', 'Comprobante de domicilio del cónyuge'];
-  C.archivosProp = (propId, doc) => (C.db.archivos || []).filter((a) => a.propId === propId && (doc === undefined || a.doc === doc));
+  C.archivosProp = (propId, doc) => (C.db.archivos || []).filter((a) => a.propId === propId && !a.promesa && (doc === undefined || a.doc === doc));
   C.subirArchivosProp = async (propId, doc, files) => {
     if (!C.get('propiedades', propId)) return 0;
     let n = 0;

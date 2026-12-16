@@ -376,6 +376,7 @@
         <button class="btn btn-sm" data-ficha-pdf>${C.icon('download', 15)}Ficha técnica PDF</button>
         <button class="btn btn-sm" data-compartir-prop>${C.icon('share', 15)}Compartir propiedad</button>
         ${editable ? `<button class="btn btn-sm" data-contrato>${C.icon('file', 15)}Contrato de exclusiva</button>` : ''}
+        ${C.puedePromesa(p) ? `<button class="btn btn-sm" data-promesa="">${C.icon('file', 15)}Promesa de compraventa</button>` : ''}
         <button class="btn btn-sm" data-cita>${C.icon('calendar', 15)}Agendar visita</button>
         ${(() => { const u = C.googleMapsUrl(p.mapa, C.lugarMaps(p, true)); return u ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="${C.esc(u)}">${C.icon('pin', 15)}Google Maps</a>` : ''; })()}
         <span class="spacer"></span>
@@ -408,6 +409,7 @@
         </div></div></section>
         ${reparto}
         ${tarjetaPublicidad(p)}
+        ${C.puedePromesa(p) ? C.tarjetaPromesa(p) : ''}
         ${C.esAdmin() ? expVendedor(p) : ''}
         <section class="card"><div class="card-head"><h3>Clientes interesados</h3><span class="muted small">${leads.length}</span></div><div class="card-body tight">
           ${leads.length ? leads.map((l) => `<div class="list-item" data-lead="${l.id}">${C.avatar(l.nombre)}<div class="main-txt"><b class="truncate">${C.esc(l.nombre)}</b><span>${C.esc(l.credito || '')} · ${C.hace(l.actualizado)}</span></div>${C.etapaBadge(l.etapa)}</div>`).join('') : '<div class="muted small" style="padding:8px">Nadie la tiene asignada todavía.</div>'}
@@ -427,6 +429,7 @@
         C.on(root, 'click', '[data-ficha-pdf]', () => C.fichaTecnica(C.get('propiedades', id) || p));
         C.on(root, 'click', '[data-compartir-prop]', () => C.compartirProp(C.get('propiedades', id) || p));
         C.on(root, 'click', '[data-contrato]', () => editable && C.contratoExclusiva(C.get('propiedades', id) || p));
+        C.on(root, 'click', '[data-promesa]', (e, t) => C.promesa(C.get('propiedades', id) || p, t.dataset.promesa));
         C.on(root, 'click', '[data-cita]', () => C.eventoForm({ propiedadId: id, tipo: 'Visita', titulo: `Visita ${p.titulo}`, fecha: C.isoDate(C.addDays(1)) }));
         C.on(root, 'click', '[data-editar]', () => editable && C.propForm(p));
         if (C.esAdmin() && C.nube) {

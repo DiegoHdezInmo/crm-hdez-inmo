@@ -26,6 +26,7 @@
   const TXT = { guardando: 'Guardando…', ok: 'Guardado', error: 'Sin conexión · reintentando' };
   const estado = (e) => {
     N.estado = e;
+    window.dispatchEvent(new Event('crm-guardado')); // la promesa de compraventa muestra si ya se guardó
     const el = document.getElementById('sync');
     if (!el) return;
     el.hidden = !e;

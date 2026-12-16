@@ -103,7 +103,13 @@
     if (onMount) onMount(wrap);
     return wrap;
   };
-  C.closeModal = () => { if (C._modal) { C._modal.remove(); C._modal = null; } };
+  // _alCerrar: lo usa la promesa de compraventa para guardar lo pendiente antes de cerrarse.
+  C.closeModal = () => {
+    const w = C._modal;
+    if (!w) return;
+    C._modal = null;
+    try { if (w._alCerrar) w._alCerrar(); } finally { w.remove(); }
+  };
 
   C.confirm = (msg, { ok = 'Eliminar', danger = true, title = 'Confirmar' } = {}) => new Promise((res) => {
     const m = C.modal({
