@@ -367,3 +367,9 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Para subir archivos: la llave de Hostinger dura 6 horas; si da 403 hay que pedir otra.
 - v78: apartado que recibe el intermediario (cláusulas Tercera y Décima Tercera). Monto y fecha salen del expediente; Diego elige qué pasa con él: se entrega al vendedor al firmar, ya se entregó, se guarda hasta la escritura o se toma a cuenta de la comisión. Saldo = precio − apartado − anticipo. Avisa si fue en efectivo y el precio llega al límite de la ley antilavado (`LIMITE_EFECTIVO`, actualizar cada año).
 - v79: botón Reiniciar en la promesa: "Cambiar de comprador" (borra lo del trato, `DEL_TRATO`; se quedan vendedor, inmueble y texto) o "Todo el contrato". Con Deshacer. Si solo se elige otro cliente, avisa que los pagos y fechas son del anterior. No toca la propiedad, el cliente ni el expediente.
+
+## Comisión mercantil (v80-v81, 16 dic 2026)
+- Ajustes → Comisión mercantil (`js/comision.js`), solo la cuenta master (`C.esDueno`). Los datos y el texto propio viven en `archivos` (`prom_comision_mercantil`, `promesa: true`, sin expediente): ningún asesor los lee.
+- v80 se publicó desde otra sesión y no estaba en este repo. Antes de publicar, comparar lo que está en línea con esta carpeta.
+- v81: texto nuevo con la Tercera Bis (Propiedades Compartidas; 50% después de publicidad si el otro trae al comprador), el 1% se aparta y se liquida con comprobantes, cobra el Captador y puede recibir apartados. Se quitaron los campos `administra` y `sobrante`. El texto propio guardado gana: para ver el nuevo hay que tocar "Restaurar el original".
+- Texto anterior: `privado/comision-mercantil-texto-anterior-2026-12-16.txt`. Pendiente de Diego: abogado y contador.

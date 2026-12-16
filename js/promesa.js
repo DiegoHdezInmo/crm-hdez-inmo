@@ -555,6 +555,7 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     @media screen and (max-width:760px){body{width:auto;margin:0;padding:18px 16px;font-size:11pt}h3,p{font-size:11pt}p,.li{text-align:left}}
     @media print{html{background:none}body{width:auto;margin:0;padding:0;box-shadow:none}.salto{break-before:page}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const pagina = (texto, v, titulo) => `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${C.esc(titulo)}</title><style>${CSS}</style></head><body>${cuerpoHtml(texto, v)}</body></html>`;
+  C.paginaContrato = (texto, titulo) => pagina(texto, {}, titulo); // texto ya llenado: lo usa js/comision.js
 
   /* De regreso: lo que se ve en la hoja → texto del machote (los datos vuelven a ser {dato}). */
   const aTexto = (el) => {

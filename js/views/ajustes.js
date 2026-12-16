@@ -97,6 +97,7 @@
         ${reciboCard}
         ${contratoCard}
         ${promesaCard}
+        ${C.tarjetaComision ? C.tarjetaComision() : ''}
         ${!admin ? `<section class="card"><div class="card-head"><h3>Tu perfil</h3></div><div class="card-body"><div class="info-grid">
           <div><div class="k">Nombre</div><div class="v">${C.esc(C.miNombre())}</div></div>
           ${C.sinMarca() ? '' : `<div><div class="k">Inmobiliaria</div><div class="v">${C.esc(s.empresa)}</div></div>
@@ -431,6 +432,9 @@
       if (!(await C.confirm('¿Volver al machote original de la promesa? Se pierden tus cambios al texto.', { ok: 'Restaurar', danger: false }))) return;
       s.promesaCompraventa = ''; C.save(); C.render(); C.toast('Machote original restaurado');
     });
+
+    /* ---------- Comisión mercantil (solo la cuenta master, js/comision.js) ---------- */
+    if (C.comisionEventos) C.comisionEventos(root);
 
     /* ---------- Machote del recibo de apartado ---------- */
     C.on(root, 'click', '[data-recibo-editar]', () => {
