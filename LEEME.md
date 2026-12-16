@@ -365,3 +365,4 @@ Para cambiar etapas, orígenes de leads o la lista de documentos, edita los cat�
 - Word con la misma plantilla de la exclusiva (`C.docx`), tamaño carta. PDF con Imprimir.
 - Pendiente de Diego: que su abogado o notario valide el machote. No sirve para preventa, terrenos ni venta de un desarrollador.
 - Para subir archivos: la llave de Hostinger dura 6 horas; si da 403 hay que pedir otra.
+- v78: apartado que recibe el intermediario (cláusulas Tercera y Décima Tercera). Monto y fecha salen del expediente; Diego elige qué pasa con él: se entrega al vendedor al firmar, ya se entregó, se guarda hasta la escritura o se toma a cuenta de la comisión. Saldo = precio − apartado − anticipo. Avisa si fue en efectivo y el precio llega al límite de la ley antilavado (`LIMITE_EFECTIVO`, actualizar cada año).

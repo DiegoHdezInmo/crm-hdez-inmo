@@ -67,7 +67,11 @@ El precio total es de **{precio}**. LAS PARTES no podrán modificarlo sino por c
 
 ### Tercera. Forma de pago
 
-EL PROMITENTE COMPRADOR pagará el precio así:
+{?apartado}EL PROMITENTE COMPRADOR ya entregó un **apartado** de {apartado}, el {apartado_fecha}, {apartado_forma}. Lo recibió EL INTERMEDIARIO, directamente o por medio de uno de sus asesores. El apartado forma parte del precio.
+
+{?apartado}EL PROMITENTE COMPRADOR pagará el resto del precio así:
+
+{?sin_apartado}EL PROMITENTE COMPRADOR pagará el precio así:
 
 1. **Anticipo:** {anticipo}, a más tardar el {anticipo_fecha}, por transferencia electrónica.
 {?anticipo_vendedor}   - A la cuenta de EL PROMITENTE VENDEDOR en {banco}, CLABE {clabe}, a nombre de {titular}.
@@ -156,7 +160,14 @@ Ninguna de LAS PARTES podrá ceder sus derechos sin autorización escrita de la 
 LAS PARTES reconocen que la operación se logró por la intervención de EL INTERMEDIARIO, y acuerdan que:
 
 1. Su comisión es la pactada en el contrato de intermediación de fecha {intermediacion_fecha}, a cargo de {comision_cargo}, y se pagará conforme a lo estipulado en ese contrato.
-2. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el precio.
+{?sin_apartado}2. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el precio.
+{?apartado_entregado}2. EL INTERMEDIARIO recibió el apartado de {apartado} y ya lo entregó completo a EL PROMITENTE VENDEDOR, quien con su firma reconoce haberlo recibido. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el resto del precio.
+{?apartado_firma}2. EL INTERMEDIARIO recibió el apartado de {apartado} y lo entrega completo a EL PROMITENTE VENDEDOR al firmarse este contrato. EL PROMITENTE VENDEDOR, con su firma, reconoce haberlo recibido. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el resto del precio.
+{?apartado_guardo}2. EL INTERMEDIARIO recibió el apartado de {apartado} y lo conservará en depósito, sin disponer de él, hasta la firma de la escritura, cuando lo entregará a EL PROMITENTE VENDEDOR. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el resto del precio.
+{?apartado_comision}2. EL INTERMEDIARIO recibió el apartado de {apartado} y lo conservará en depósito, sin disponer de él, hasta la firma de la escritura. En ese momento lo tomará a cuenta de su comisión, lo que EL PROMITENTE VENDEDOR autoriza. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el resto del precio.
+{?apartado_elegir}2. EL INTERMEDIARIO recibió el apartado de {apartado} y {apartado_destino}. EL INTERMEDIARIO no recibe ni custodia el anticipo ni el resto del precio.
+{?apartado}   - El apartado sigue las mismas reglas que el anticipo: se devolverá en los mismos casos y plazos, y se tomará a cuenta de la pena si incumple EL PROMITENTE COMPRADOR. Lo devolverá quien lo tenga en su poder.
+{?apartado}   - Estas reglas sustituyen a las del recibo de apartado.
 3. EL INTERMEDIARIO no garantiza las obligaciones de LAS PARTES, pero responde por sus propios actos y por la información que proporcione.
 
 ### Décima Cuarta. Prevención de lavado de dinero y datos personales
@@ -238,6 +249,10 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
   const POR_ELEGIR = { value: 'casado(a)', label: 'Casado o casada (falta elegir)' }; // viene del expediente del vendedor, que no dice cuál
   const gravado = (v) => v.gravamen === 'Con gravamen';
   const conCredito = (v) => v.pago_saldo === 'Con crédito';
+  const conApartado = (v) => v.hay_apartado !== 'No';
+  const APARTADO = ['Lo entrego al vendedor al firmar esta promesa', 'Ya se lo entregué al vendedor', 'Lo guardo hasta la escritura', 'Lo guardo y se toma a cuenta de mi comisión'];
+  const destino = (n) => (v) => conApartado(v) && v.apartado_destino === APARTADO[n];
+  const LIMITE_EFECTIVO = 941412.75; // 2026, artículo 32 de la ley antilavado (cambia cada año con la UMA)
   const deposito = (v) => v.anticipo_destino === 'En depósito';
   const SECCIONES = [
     { id: 'vendedor', nombre: 'Vendedor', campos: [
@@ -291,7 +306,12 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     { id: 'operacion', nombre: 'Pago y fechas', campos: [
       { name: 'precio', label: 'Precio total ($)', type: 'number' },
       { name: 'fecha', label: 'Fecha del contrato', type: 'date' },
-      { name: 'anticipo', label: 'Anticipo ($)', type: 'number' },
+      { name: 'hay_apartado', label: '¿Recibiste apartado?', type: 'select', options: ['Sí', 'No'] },
+      { name: 'apartado', label: 'Monto del apartado ($)', type: 'number', si: conApartado },
+      { name: 'apartado_fecha', label: 'Fecha en que lo recibiste', type: 'date', si: conApartado },
+      { name: 'apartado_forma', label: '¿Cómo te lo pagaron?', type: 'select', options: [{ value: 'por transferencia electrónica', label: 'Transferencia' }, { value: 'con cheque', label: 'Cheque' }, { value: 'en efectivo', label: 'Efectivo' }], empty: '— Elige —', si: conApartado },
+      { name: 'apartado_destino', label: '¿Qué pasa con el apartado?', type: 'select', options: APARTADO, empty: '— Elige —', full: true, si: conApartado },
+      { name: 'anticipo', label: 'Anticipo ($)', type: 'number', hint: 'Sin contar el apartado.' },
       { name: 'anticipo_fecha', label: 'Anticipo a más tardar el', type: 'date' },
       { name: 'anticipo_destino', label: '¿Quién recibe el anticipo?', type: 'select', options: ['El vendedor', 'En depósito'] },
       { name: 'banco', label: 'Banco del vendedor', si: (v) => !deposito(v) },
@@ -366,7 +386,8 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
       gravamen: 'Sin gravamen', certificado_fecha: '', gravamen_tipo: 'hipoteca', acreedor: '', gravamen_credito: '', gravamen_saldo: null, gravamen_fecha: '',
       gravamen_liquida: CAMPOS.gravamen_liquida.options[0].value, excepciones: '',
       comprador: lead ? lead.nombre : '', c_nacionalidad: 'mexicana', c_rfc: '', c_curp: '', c_identificacion: '', c_domicilio: '', c_correo: (lead && lead.email) || '', c_civil: '', c_regimen: '', beneficiario: '',
-      precio: Number(exp && exp.precioOperacion) || Number(p.precio) || null, fecha: C.hoy(), anticipo: null, anticipo_fecha: '', anticipo_destino: 'El vendedor', banco: '', clabe: '', depositario: '',
+      precio: Number(exp && exp.precioOperacion) || Number(p.precio) || null, fecha: C.hoy(), hay_apartado: 'Sí', apartado: Number(exp && exp.apartadoMonto) || null, apartado_fecha: (exp && exp.apartadoMonto && exp.apartadoFecha) || '', apartado_forma: '', apartado_destino: '',
+      anticipo: null, anticipo_fecha: '', anticipo_destino: 'El vendedor', banco: '', clabe: '', depositario: '',
       pago_saldo: credito && credito !== 'Contado' ? 'Con crédito' : 'De contado',
       credito_institucion: (exp && exp.institucion) || (credito && !['Contado', 'Bancario', 'Otro'].includes(credito) ? credito : ''), credito_monto: Number(exp && exp.montoCredito) || null, credito_limite: '',
       escrituracion: '', notario: '', notario_municipio: '', entrega: 'Al firmar la escritura', entrega_fecha: '', pena_pct: null,
@@ -383,18 +404,20 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
   const FALTA = '________________';
   const num = (x) => Number(x) || 0;
   const red = (n) => Math.round(n * 100) / 100;
+  const entregado = (v) => num(v.anticipo) + (conApartado(v) ? num(v.apartado) : 0);
+  const porPagar = (v) => red(num(v.precio) - entregado(v)); // saldo al escriturar
   const dinero = (n) => (n > 0 && n < 1e9 ? `${C.money2(n)} (${C.numeroALetras(n)})` : '');
   const fechaLarga = (s) => { if (!s) return ''; const f = C.toDate(s); return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`; };
   const m2 = (n) => (num(n) ? `${num(n).toLocaleString('es-MX', { maximumFractionDigits: 2 })} m²` : '');
 
   /* Cómo se escribe cada dato en el contrato ('' = falta). */
   const textoDato = (k, v) => {
-    const saldo = red(num(v.precio) - num(v.anticipo));
+    const saldo = porPagar(v), listo = num(v.precio) && num(v.anticipo) && (!conApartado(v) || num(v.apartado));
     switch (k) {
-      case 'precio': case 'anticipo': return dinero(num(v[k]));
-      case 'saldo': return num(v.precio) && num(v.anticipo) ? dinero(saldo) : '';
+      case 'precio': case 'anticipo': case 'apartado': return dinero(num(v[k]));
+      case 'saldo': return listo ? dinero(saldo) : '';
       case 'credito_monto': case 'gravamen_saldo': return num(v[k]) ? C.money2(num(v[k])) : '';
-      case 'diferencia': return num(v.precio) && num(v.anticipo) && num(v.credito_monto) && saldo >= num(v.credito_monto) ? C.money2(red(saldo - num(v.credito_monto))) : '';
+      case 'diferencia': return listo && num(v.credito_monto) && saldo >= num(v.credito_monto) ? C.money2(red(saldo - num(v.credito_monto))) : '';
       case 'pena': return num(v.precio) && num(v.pena_pct) ? C.money2(red((num(v.precio) * num(v.pena_pct)) / 100)) : '';
       case 'm2_terreno': case 'm2_construccion': return m2(v[k]);
       case 'c_estado_civil': return casado('c_civil')(v) ? `${v.c_civil}${v.c_regimen ? ` bajo el régimen de ${v.c_regimen}` : ''}` : v.c_civil || '';
@@ -410,6 +433,8 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     conyuge: (v) => casado('v_estado_civil')(v) && v.conyuge_firma !== 'No', v_soltero: (v) => !casado('v_estado_civil')(v), v_casado: casado('v_estado_civil'),
     sin_gravamen: (v) => !gravado(v), con_gravamen: gravado, sin_excepciones: (v) => !String(v.excepciones || '').trim(), con_excepciones: (v) => !!String(v.excepciones || '').trim(),
     por_cuenta_propia: (v) => !String(v.beneficiario || '').trim(), por_otro: (v) => !!String(v.beneficiario || '').trim(),
+    apartado: conApartado, sin_apartado: (v) => !conApartado(v), apartado_firma: destino(0), apartado_entregado: destino(1), apartado_guardo: destino(2), apartado_comision: destino(3),
+    apartado_elegir: (v) => conApartado(v) && !APARTADO.includes(v.apartado_destino),
     anticipo_vendedor: (v) => !deposito(v), anticipo_deposito: deposito, contado: (v) => !conCredito(v), credito: conCredito,
     entrega_firma: (v) => v.entrega !== 'En otra fecha', entrega_despues: (v) => v.entrega === 'En otra fecha',
   };
@@ -460,6 +485,7 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
       if (y.k === 'c_estado_civil' && v.c_civil) k = 'c_regimen';
       if (y.k === 'recibe' && deposito(v)) k = 'depositario';
       if ((y.k === 'saldo' || y.k === 'diferencia' || y.k === 'pena') && !num(v.precio)) k = 'precio';
+      else if ((y.k === 'saldo' || y.k === 'diferencia') && conApartado(v) && !num(v.apartado)) k = 'apartado';
       else if (y.k === 'diferencia' && !num(v.anticipo)) k = 'anticipo';
       const s = CAMPOS[k] && CAMPOS[k].sec;
       if (s && !f[s].includes(k)) f[s].push(k);
@@ -474,9 +500,10 @@ Corresponde al anticipo pactado en la cláusula Tercera del contrato de promesa 
     [['v_curp', 'La CURP del vendedor', 18], ['c_curp', 'La CURP del comprador', 18], ['v_rfc', 'El RFC del vendedor', 13], ['c_rfc', 'El RFC del comprador', 13], ['intermediario_rfc', 'El RFC del intermediario', 13]]
       .forEach(([k, n, l]) => { if (dig(v[k]) && dig(v[k]).length !== l) a.push(`${n} debe tener ${l} caracteres y tiene ${dig(v[k]).length}.`); });
     if (!deposito(v) && dig(v.clabe) && !/^\d{18}$/.test(dig(v.clabe))) a.push('La CLABE debe tener 18 dígitos.');
-    if (num(v.precio) && num(v.anticipo) >= num(v.precio)) a.push('El anticipo es igual o mayor que el precio.');
-    else if (conCredito(v) && num(v.credito_monto) > red(num(v.precio) - num(v.anticipo))) a.push('El crédito es mayor que el saldo por pagar.');
-    if (num(v.pena_pct) && num(v.anticipo) && (num(v.precio) * num(v.pena_pct)) / 100 > num(v.anticipo)) a.push('La pena es mayor que el anticipo: si el comprador incumple, tendría que pagar la diferencia.');
+    if (num(v.precio) && entregado(v) >= num(v.precio)) a.push('Lo que ya entregó el comprador es igual o mayor que el precio.');
+    else if (conCredito(v) && num(v.credito_monto) > porPagar(v)) a.push('El crédito es mayor que el saldo por pagar.');
+    if (num(v.pena_pct) && num(v.anticipo) && (num(v.precio) * num(v.pena_pct)) / 100 > entregado(v)) a.push(`La pena es mayor que el ${conApartado(v) ? 'apartado y el anticipo juntos' : 'anticipo'}: si el comprador incumple, tendría que pagar la diferencia.`);
+    if (conApartado(v) && v.apartado_forma === 'en efectivo' && num(v.precio) >= LIMITE_EFECTIVO) a.push('Apartado en efectivo: en inmuebles de este valor la ley antilavado prohíbe recibir pagos en efectivo. Consúltalo con tu abogado antes de firmar.');
     if (num(v.pena_pct) > 100) a.push('La pena no puede pasar del 100% del precio.');
     if (v.escrituracion && v.fecha && v.escrituracion < v.fecha) a.push('La fecha para escriturar es anterior a la del contrato.');
     if (conCredito(v) && v.credito_limite && v.escrituracion && v.credito_limite > v.escrituracion) a.push('La fecha límite del crédito es posterior a la de escrituración.');
